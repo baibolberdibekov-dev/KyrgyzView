@@ -1453,6 +1453,94 @@
     .tour-detail__gallery-icon { font-size: 25px; opacity: .6; }
     .tour-detail__gallery-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; }
     .tour-detail__gallery-note { color: rgba(28,20,16,.5); font-size: 12px; margin-top: 14px; }
+    .tour-detail__lead + .tour-detail__lead { margin-top: 14px; }
+    .tour-detail__timeline--3 { grid-template-columns: repeat(3, 1fr); }
+    .tour-detail__gallery-item--photo {
+      padding: 0;
+      border: 1px solid rgba(28,20,16,.08);
+      background: #cfc2aa;
+      overflow: hidden;
+      cursor: pointer;
+      display: block;
+      position: relative;
+      transition: transform .3s var(--ease-out), box-shadow .3s, border-color .25s;
+    }
+    .tour-detail__gallery-item--photo:hover,
+    .tour-detail__gallery-item--photo:focus-visible {
+      transform: translateY(-3px);
+      border-color: rgba(212,168,67,.65);
+      box-shadow: 0 12px 28px rgba(28,20,16,.14);
+      outline: none;
+    }
+    .tour-detail__gallery-item--photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      image-orientation: from-image;
+      display: block;
+      transition: transform .55s var(--ease-out);
+    }
+    .tour-detail__gallery-item--photo:hover img { transform: scale(1.045); }
+    .tour-lightbox {
+      position: fixed;
+      inset: 0;
+      margin: auto;
+      width: min(1080px, 96vw);
+      max-width: 96vw;
+      max-height: 94dvh;
+      padding: 48px 14px 44px;
+      border: 1px solid rgba(212,168,67,.4);
+      border-radius: 20px;
+      background: #201711;
+      color: var(--c-cream);
+      box-shadow: 0 24px 100px rgba(0,0,0,.75);
+      overflow: hidden;
+    }
+    .tour-lightbox::backdrop { background: rgba(5,4,3,.86); backdrop-filter: blur(7px); }
+    .tour-lightbox__stage {
+      height: min(78dvh, 860px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .tour-lightbox__stage img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      image-orientation: from-image;
+      border-radius: 12px;
+      display: block;
+    }
+    .tour-lightbox__close, .tour-lightbox__arrow {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(212,168,67,.4);
+      color: var(--c-gold-light);
+      background: rgba(28,20,16,.96);
+      font-size: 22px;
+      cursor: pointer;
+    }
+    .tour-lightbox__close { top: 7px; right: 12px; }
+    .tour-lightbox__arrow { top: 7px; }
+    .tour-lightbox__arrow--prev { left: 12px; }
+    .tour-lightbox__arrow--next { left: 58px; }
+    .tour-lightbox__close:hover, .tour-lightbox__arrow:hover {
+      background: var(--c-gold); color: var(--c-earth);
+    }
+    .tour-lightbox__count {
+      position: absolute; bottom: 12px; left: 0; right: 0;
+      color: rgba(250,245,236,.65);
+      font-size: 11px; text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
     .tour-detail__note { margin-top: 42px; padding: 28px 30px; border-left: 3px solid var(--c-gold); background: var(--c-cream-dark); border-radius: 0 14px 14px 0; }
     .tour-detail__note strong { display: block; color: var(--c-earth); font-family: var(--f-display); font-size: 19px; margin-bottom: 7px; }
     .tour-detail__note p { color: rgba(28,20,16,.65); font-size: 13px; line-height: 1.75; }
@@ -1468,6 +1556,7 @@
     @media (max-width: 900px) {
       .tour-card { flex-basis: calc((100% - 24px) / 2); }
       .tour-detail__facts { grid-template-columns: repeat(2, 1fr); }
+      .tour-detail__timeline--3 { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .tours { padding-top: 72px; padding-bottom: 82px; }
@@ -1528,6 +1617,13 @@
 <!-- ═══ TOUR DETAIL PAGE (content rendered by the tour selector) ═══ -->
 <section class="tour-detail-page" id="tourDetailPage" hidden aria-live="polite">
   <div class="tour-detail__inner" id="tourDetailContent"></div>
+  <dialog id="tourGalleryLightbox" class="tour-lightbox" aria-label="Tour gallery photo">
+    <button class="tour-lightbox__arrow tour-lightbox__arrow--prev" id="tourPhotoPrev" type="button" aria-label="Previous photo">&#8592;</button>
+    <button class="tour-lightbox__arrow tour-lightbox__arrow--next" id="tourPhotoNext" type="button" aria-label="Next photo">&#8594;</button>
+    <button class="tour-lightbox__close" id="tourPhotoClose" type="button" aria-label="Close photo">&times;</button>
+    <div class="tour-lightbox__stage"><img id="tourPhotoImage" alt=""></div>
+    <p class="tour-lightbox__count" id="tourPhotoCount"></p>
+  </dialog>
 </section>
 
 
@@ -1586,27 +1682,29 @@
             </div>
           </a>
 
-          <a class="tour-card tour-card--placeholder" href="#tour/untitled-2" data-tour-id="untitled-2" aria-label="Open Untitled Tour 02">
-            <div class="tour-card__media tour-card__media--empty">
-              <div class="tour-card__placeholder-art" aria-hidden="true"><span class="tour-card__placeholder-number">02</span><span class="tour-card__placeholder-mark">✳</span><span class="tour-card__placeholder-caption">Photo coming soon</span></div>
-              <span class="tour-card__tag">New journey</span>
+          <a class="tour-card" href="#tour/burana-chon-kemin-konorchek" data-tour-id="burana-chon-kemin-konorchek" aria-label="Open 2-Day Burana Tower, Chon-Kemin Valley &amp; Konorchek Canyon Tour: Silk Road Heritage, Horse Riding &amp; Red Canyons">
+            <div class="tour-card__media">
+              <img class="tour-card__image" src="images/2-1.jpg" alt="2-Day Burana Tower, Chon-Kemin Valley &amp; Konorchek Canyon Tour: Silk Road Heritage, Horse Riding &amp; Red Canyons" loading="lazy" />
+              <span class="tour-card__tag">2 Days / 1 Night</span>
               <span class="tour-card__number">02</span>
               <span class="tour-card__open" aria-hidden="true">↗</span>
             </div>
             <div class="tour-card__body">
-              <h3 class="tour-card__title">Untitled Tour 02</h3>
-              <span class="tour-card__link">Coming soon <span aria-hidden="true">→</span></span>
+              <h3 class="tour-card__title">2-Day Burana Tower, Chon-Kemin Valley &amp; Konorchek Canyon Tour: Silk Road Heritage, Horse Riding &amp; Red Canyons</h3>
+              <span class="tour-card__link">Explore tour <span aria-hidden="true">→</span></span>
             </div>
-          </a><a class="tour-card tour-card--placeholder" href="#tour/untitled-3" data-tour-id="untitled-3" aria-label="Open Untitled Tour 03">
-            <div class="tour-card__media tour-card__media--empty">
-              <div class="tour-card__placeholder-art" aria-hidden="true"><span class="tour-card__placeholder-number">03</span><span class="tour-card__placeholder-mark">✳</span><span class="tour-card__placeholder-caption">Photo coming soon</span></div>
-              <span class="tour-card__tag">New journey</span>
+          </a>
+
+          <a class="tour-card" href="#tour/song-kul-horse-trek" data-tour-id="song-kul-horse-trek" aria-label="Open 3-Day Authentic Kyrgyzstan Horse Trek: The Nomadic Path to Song-Kul">
+            <div class="tour-card__media">
+              <img class="tour-card__image" src="images/3-1.jpg" alt="3-Day Authentic Kyrgyzstan Horse Trek: The Nomadic Path to Song-Kul" loading="lazy" />
+              <span class="tour-card__tag">3 Days / 2 Nights</span>
               <span class="tour-card__number">03</span>
               <span class="tour-card__open" aria-hidden="true">↗</span>
             </div>
             <div class="tour-card__body">
-              <h3 class="tour-card__title">Untitled Tour 03</h3>
-              <span class="tour-card__link">Coming soon <span aria-hidden="true">→</span></span>
+              <h3 class="tour-card__title">3-Day Authentic Kyrgyzstan Horse Trek: The Nomadic Path to Song-Kul</h3>
+              <span class="tour-card__link">Explore tour <span aria-hidden="true">→</span></span>
             </div>
           </a><a class="tour-card tour-card--placeholder" href="#tour/untitled-4" data-tour-id="untitled-4" aria-label="Open Untitled Tour 04">
             <div class="tour-card__media tour-card__media--empty">
@@ -2418,7 +2516,7 @@
           <div class="tour-detail__gallery-grid" aria-label="Tour photos will be added soon">
             ${Array.from({length: 6}, (_, i) => `<div class="tour-detail__gallery-item"><span class="tour-detail__gallery-icon" aria-hidden="true">▧</span><span class="tour-detail__gallery-label">Photo ${String(i + 1).padStart(2, '0')}</span></div>`).join('')}
           </div>
-          <p class="tour-detail__gallery-note">More photos from this tour will be added here.</p>
+
         </section>
 
         <div class="tour-detail__note">
@@ -2428,6 +2526,261 @@
         </div>
       `;
     }
+    const secondTourId = 'burana-chon-kemin-konorchek';
+    const secondTourPhotos = [
+      'images/2-1.jpg',
+      'images/2-2.jfif',
+      'images/2-3.jpg',
+      'images/2-4.jfif',
+      'images/2-5.jpg',
+      'images/2-6.jpeg',
+      'images/2-7.jpeg',
+      'images/IMG_1449.jpeg',
+      'images/IMG_1451.jpeg',
+      'images/IMG_1452.jpeg'
+    ];
+    const thirdTourId = 'song-kul-horse-trek';
+    const thirdTourPhotos = [
+      'images/3-1.jpg',
+      'images/3-2.jfif',
+      'images/3-3.jpg',
+      'images/3-4.jpg',
+      'images/21f797aa-86b4-442a-9c44-fdaa27414ff2.jfif',
+      'images/98e6dfdf-a2d4-4339-9b77-c26f90b64a1c.jfif',
+      'images/IMG_1491.jpeg',
+      'images/IMG_1784.jpeg'
+    ];
+
+    function renderGalleryPhotos(photos, tourLabel) {
+      return photos.map((photoSrc, i) => `
+        <button class="tour-detail__gallery-item tour-detail__gallery-item--photo" type="button" data-gallery-index="${i}" aria-label="${tourLabel} photo ${i + 1}">
+          <img src="${photoSrc}" alt="${tourLabel} photo ${i + 1}" loading="lazy">
+        </button>
+      `).join('');
+    }
+
+    function renderSecondTour() {
+      const title = '2-Day Burana Tower, Chon-Kemin Valley &amp; Konorchek Canyon Tour: Silk Road Heritage, Horse Riding &amp; Red Canyons';
+      return `
+        <div class="tour-detail__hero">
+          <img src="images/2-1.jpg" alt="2-Day Burana Tower, Chon-Kemin Valley &amp; Konorchek Canyon Tour: Silk Road Heritage, Horse Riding &amp; Red Canyons">
+          <div class="tour-detail__hero-copy">
+            <span class="tour-detail__eyebrow">2 Days / 1 Night · Bishkek, Kyrgyzstan</span>
+            <h1 class="tour-detail__title">${title}</h1>
+          </div>
+        </div>
+
+        <section class="tour-detail__section" aria-labelledby="tour-overview-heading">
+          <div class="tour-detail__section-head">
+            <h2 class="tour-detail__heading" id="tour-overview-heading">Seasonality &amp; Quick Overview</h2>
+          </div>
+          <div class="tour-detail__facts">
+            <div class="tour-detail__fact"><span class="tour-detail__fact-label">Best Season</span><strong class="tour-detail__fact-value">Year-Round</strong><p class="tour-detail__fact-note">(best trekking and riding conditions from April to October, with crisp winter scenery in cold months)</p></div>
+            <div class="tour-detail__fact"><span class="tour-detail__fact-label">Duration</span><strong class="tour-detail__fact-value">2 Days / 1 Night</strong></div>
+            <div class="tour-detail__fact"><span class="tour-detail__fact-label">Difficulty</span><strong class="tour-detail__fact-value">Easy to Moderate</strong><p class="tour-detail__fact-note">(includes a ~3-hour canyon hike on Day 2)</p></div>
+            <div class="tour-detail__fact"><span class="tour-detail__fact-label">Start / End Point</span><strong class="tour-detail__fact-value">Bishkek, Kyrgyzstan</strong></div>
+          </div>
+          <p class="tour-detail__lead"><strong>Tour Description</strong> Experience ancient Silk Road history, peaceful mountain valley riding, and dramatic canyon hiking on a compact 2-day getaway from Bishkek. Traveling with a local guide-driver, this route combines cultural heritage, a 2-hour horseback ride in lush Chon-Kemin Valley, a cozy guesthouse stay, and an active hike through Konorchek Canyon before returning to the capital.</p>
+          <p class="tour-detail__lead">Start with the 11th-century Burana Tower and continue into the scenic, green pastures of Chon-Kemin Valley for a relaxed horseback ride and an overnight stay in a local guesthouse. On the second day, head toward Boom Gorge to explore the towering rock formations and narrow passages of Konorchek Canyon on a ~3-hour hike, then return comfortably to Bishkek.</p>
+          <div class="tour-detail__route"><p class="tour-detail__route-label">Route</p><p class="tour-detail__route-line">Bishkek – Burana Tower – Chon-Kemin Valley – Konorchek Canyon – Bishkek</p></div>
+        </section>
+
+        <section class="tour-detail__section" aria-labelledby="tour-itinerary-heading">
+          <div class="tour-detail__section-head">
+            <h2 class="tour-detail__heading" id="tour-itinerary-heading">Itinerary</h2>
+          </div>
+          <div class="tour-detail__timeline">
+            <article class="tour-detail__time-card">
+              <p class="tour-detail__time-label">Day 1</p>
+              <h3 class="tour-detail__time-title">Bishkek – Burana Tower – Chon-Kemin Valley</h3>
+              <p>Depart Bishkek in the morning and stop at the historic 11th-century <strong>Burana Tower</strong> complex to see the minaret, ancient petroglyphs, and balbal stone sculptures.</p>
+              <p>Continue to <strong>Chon-Kemin Valley</strong> and enjoy a scenic <strong>2-hour horseback ride</strong> through the valley meadows and foothills.</p>
+              <p>Settle in for dinner and a relaxed evening in the valley.</p>
+              <p><strong>Overnight:</strong> Local guesthouse in Chon-Kemin.</p>
+            </article>
+            <article class="tour-detail__time-card">
+              <p class="tour-detail__time-label">Day 2</p>
+              <h3 class="tour-detail__time-title">Chon-Kemin Valley – Konorchek Canyon – Bishkek</h3>
+              <p>Have breakfast at the guesthouse and drive toward the Boom Gorge area to reach <strong>Konorchek Canyon</strong>.</p>
+              <p>Enjoy an approximate <strong>3-hour hike</strong> through the canyon’s dramatic red rock spires, narrow corridors, and eroded formations.</p>
+              <p>Return to Bishkek in the afternoon/evening with drop-off at your hotel or address.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="tour-detail__section" aria-labelledby="tour-highlights-heading">
+          <div class="tour-detail__section-head">
+            <h2 class="tour-detail__heading" id="tour-highlights-heading">Activities and Main Highlights</h2>
+          </div>
+          <div class="tour-detail__feature-grid">
+            <article class="tour-detail__feature">
+              <h3>Main Highlights:</h3>
+              <ul>
+                <li><strong>Historical &amp; Cultural:</strong> 11th-century Burana Tower complex and open-air stone carvings, plus traditional rural hospitality in Chon-Kemin.</li>
+                <li><strong>Valleys &amp; Canyons:</strong> Scenic Chon-Kemin Valley and the sculpted red sandstone formations of Konorchek Canyon.</li>
+              </ul>
+            </article>
+            <article class="tour-detail__feature">
+              <h3>Activities &amp; Experiences:</h3>
+              <ul>
+                <li><strong>Horseback Riding &amp; Hiking:</strong> A 2-hour guided horseback ride in Chon-Kemin Valley on Day 1 and an ~3-hour hike in Konorchek Canyon on Day 2.</li>
+                <li><strong>Guesthouse Stay:</strong> Overnight stay in a local guesthouse in Chon-Kemin with authentic countryside atmosphere.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="tour-detail__section" aria-labelledby="tour-gallery-heading">
+          <div class="tour-detail__section-head">
+            <h2 class="tour-detail__heading" id="tour-gallery-heading">Tour Gallery</h2>
+          </div>
+          <div class="tour-detail__gallery-grid" aria-label="Tour Gallery">
+            ${renderGalleryPhotos(secondTourPhotos, '2-Day Burana Tower, Chon-Kemin Valley &amp; Konorchek Canyon Tour')}
+          </div>
+        </section>
+
+        <div class="tour-detail__note">
+          <strong>Note:</strong>
+          <p>This 2-day tour can be customized based on your preferred pace, photography stops, or extra activities. Contact us directly!</p>
+          <a class="tour-detail__contact" href="https://wa.me/996703355322" target="_blank" rel="noopener">Contact us about this tour <span aria-hidden="true">→</span></a>
+        </div>
+      `;
+    }
+
+    function renderThirdTour() {
+      const title = '3-Day Authentic Kyrgyzstan Horse Trek: The Nomadic Path to Song-Kul';
+      return `
+        <div class="tour-detail__hero">
+          <img src="images/3-1.jpg" alt="3-Day Authentic Kyrgyzstan Horse Trek: The Nomadic Path to Song-Kul">
+          <div class="tour-detail__hero-copy">
+            <span class="tour-detail__eyebrow">3 Days / 2 Nights · Bishkek, Kyrgyzstan</span>
+            <h1 class="tour-detail__title">${title}</h1>
+          </div>
+        </div>
+
+        <section class="tour-detail__section" aria-labelledby="tour-overview-heading">
+          <div class="tour-detail__section-head">
+            <h2 class="tour-detail__heading" id="tour-overview-heading">Seasonality &amp; Quick Overview</h2>
+          </div>
+          <div class="tour-detail__facts">
+            <div class="tour-detail__fact"><span class="tour-detail__fact-label">Best Season</span><strong class="tour-detail__fact-value">June – September</strong><p class="tour-detail__fact-note">(peak summer riding season when Kilemche jailoo and Tuz-Ashuu Pass are clear, green pastures are in full bloom, and yurt camps are operating), but it is also available YEAR AROUND</p></div>
+            <div class="tour-detail__fact"><span class="tour-detail__fact-label">Duration</span><strong class="tour-detail__fact-value">3 Days / 2 Nights</strong></div>
+            <div class="tour-detail__fact"><span class="tour-detail__fact-label">Max Altitude</span><strong class="tour-detail__fact-value">~3,400 m (Tuz-Ashuu Pass)</strong></div>
+            <div class="tour-detail__fact"><span class="tour-detail__fact-label">Start / End Point</span><strong class="tour-detail__fact-value">Bishkek, Kyrgyzstan</strong></div>
+          </div>
+          <p class="tour-detail__lead"><strong>Tour Description</strong> Embark on a 3-day horseback trekking journey from Bishkek to high-altitude Song-Kul Lake (3,016 m), crafted for a group of 9 travelers from Romania. Combining scenic overland transfers, sandstone canyon walks, and multi-day riding across flower-filled jailoo pastures and mountain passes, this route immerses you in authentic Kyrgyz nomadic hospitality and high-mountain freedom.</p>
+          <p class="tour-detail__lead">Starting with a walk through Kok-Moynok Canyons and a traditional family lunch in Kyzart, your horse trek begins toward the "Carpet" meadows of Kilemche Jailoo (~3,000 m) for your first night in a yurt. Ride across Tuz-Ashuu Pass (3,400 m) to your first panoramic view of sapphire-blue Song-Kul Lake, spend two nights in yurt camps along the lakeshore exploring kymyz traditions and highland trails, and return via Kyzart and Tulpar-Tash back to Bishkek.</p>
+          <div class="tour-detail__route"><p class="tour-detail__route-label">Route</p><p class="tour-detail__route-line">Bishkek – Kok-Moynok Canyons – Kyzart – Kilemche – Song-Kul Lake – Tulpar-Tash – Bishkek</p></div>
+        </section>
+
+        <section class="tour-detail__section" aria-labelledby="tour-itinerary-heading">
+          <div class="tour-detail__section-head">
+            <h2 class="tour-detail__heading" id="tour-itinerary-heading">Itinerary</h2>
+          </div>
+          <div class="tour-detail__timeline tour-detail__timeline--3">
+            <article class="tour-detail__time-card">
+              <p class="tour-detail__time-label">Day 1</p>
+              <h3 class="tour-detail__time-title">Bishkek – Kok-Moynok Canyons – Kyzart – Kilemche Jailoo (Start of Horse Trek)</h3>
+              <p><strong>Morning:</strong> Early departure from Bishkek with a scenic stop at <strong>Kok-Moynok Canyons</strong> for a 1-hour walk through winding sandstone corridors and natural rock formations.</p>
+              <p><strong>Midday:</strong> Arrive in <strong>Kyzart Village</strong>, gateway to the mountains, and enjoy a traditional Kyrgyz family lunch at a local guesthouse.</p>
+              <p><strong>Afternoon:</strong> Begin the horseback trek toward <strong>Kilemche Valley</strong> ("Carpet"), named for its lush, flower-strewn alpine meadows.</p>
+              <p><strong>Overnight:</strong> Authentic yurt stay at <strong>Kilemche Jailoo</strong> (~3,000 m) with dinner and quiet mountain evening atmosphere.</p>
+            </article>
+            <article class="tour-detail__time-card">
+              <p class="tour-detail__time-label">Day 2</p>
+              <h3 class="tour-detail__time-title">Kilemche Jailoo – Tuz-Ashuu Pass (3,400 m) – Song-Kul Lake</h3>
+              <p><strong>Morning:</strong> Ride on horseback up <strong>Tuz-Ashuu Pass</strong> (3,400 m) and take in your first sweeping panoramic view of sapphire-blue <strong>Song-Kul Lake</strong> from the pass.</p>
+              <p><strong>Afternoon:</strong> Ride down toward the wide shores of Song-Kul Lake and arrive at a nomadic yurt camp to observe summer shepherd life in the high pastures. Ride along the water’s edge or climb nearby ridges for photography, and learn about nomadic life—including observing the preparation of <strong>Kymyz</strong> (traditional fermented mare’s milk) or helping with daily camp routines</p>
+              <p><strong>Overnight:</strong> Traditional yurt stay along the <strong>Song-Kul lakeshore</strong> with dinner.</p>
+            </article>
+            <article class="tour-detail__time-card">
+              <p class="tour-detail__time-label">Day 3</p>
+              <h3 class="tour-detail__time-title">Song-Kul Lake – Tulpar-Tash – Kyzart – Bishkek</h3>
+              <p><strong>Morning:</strong> Enjoy a final morning ride back toward <strong>Kyzart Village</strong> (via the <strong>Tulpar-Tash</strong> area), taking in changing mountain light and colors as you descend.</p>
+              <p><strong>Midday:</strong> Celebrate the end of your horseback trek with a farewell lunch at the guesthouse in Kyzart.</p>
+              <p><strong>Afternoon &amp; Evening:</strong> Board your transfer for the drive back to Bishkek, with evening drop-off at your hotel or chosen address in Bishkek.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="tour-detail__section" aria-labelledby="tour-highlights-heading">
+          <div class="tour-detail__section-head">
+            <h2 class="tour-detail__heading" id="tour-highlights-heading">Activities and Main Highlights</h2>
+          </div>
+          <div class="tour-detail__feature-grid">
+            <article class="tour-detail__feature">
+              <h3>Main Highlights:</h3>
+              <ul>
+                <li><strong>Lakes, Passes &amp; Canyons:</strong> High-altitude sapphire-blue Song-Kul Lake (3,016 m), Tuz-Ashuu Pass (3,400 m), Kilemche Jailoo ("Carpet" alpine meadows), Tulpar-Tash, and Kok-Moynok Canyons.</li>
+                <li><strong>Nomadic Heritage:</strong> Kyzart mountain village, summer shepherd yurt camps, and high-altitude jailoo landscapes of central Kyrgyzstan.</li>
+              </ul>
+            </article>
+            <article class="tour-detail__feature">
+              <h3>Activities &amp; Experiences:</h3>
+              <ul>
+                <li><strong>Horseback Trekking:</strong> Multi-day guided horse trek from Kilemche across Tuz-Ashuu Pass to Song-Kul Lake and back toward Kyzart, plus lakeshore and ridge riding on Day 3.</li>
+                <li><strong>Cultural &amp; Canyon Walks:</strong> A 1-hour walk through Kok-Moynok Canyons, observing traditional Kymyz making and daily nomadic life, and enjoying homestyle Kyrgyz meals in Kyzart and yurt camps.</li>
+                <li><strong>Optional / By Choice (Upon Request):</strong> Traditional Kyrgyz horse games (demonstrated upon request) or peaceful solo walks along the Song-Kul lakeshore.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="tour-detail__section" aria-labelledby="tour-gallery-heading">
+          <div class="tour-detail__section-head">
+            <h2 class="tour-detail__heading" id="tour-gallery-heading">Tour Gallery</h2>
+          </div>
+          <div class="tour-detail__gallery-grid" aria-label="Tour Gallery">
+            ${renderGalleryPhotos(thirdTourPhotos, '3-Day Authentic Kyrgyzstan Horse Trek: The Nomadic Path to Song-Kul')}
+          </div>
+        </section>
+
+        <div class="tour-detail__note">
+          <strong>Note:</strong>
+          <p>This 3-day horseback itinerary can be customized for 2, 4, 5, 6 days. Contact us directly!</p>
+          <a class="tour-detail__contact" href="https://wa.me/996703355322" target="_blank" rel="noopener">Contact us about this tour <span aria-hidden="true">→</span></a>
+        </div>
+      `;
+    }
+
+    const tourLightbox = document.getElementById('tourGalleryLightbox');
+    const tourPhotoImage = document.getElementById('tourPhotoImage');
+    const tourPhotoCount = document.getElementById('tourPhotoCount');
+    let activeTourPhotos = [];
+    let activeTourPhotoIndex = 0;
+
+    function showTourPhoto(index) {
+      if (!activeTourPhotos.length || !tourPhotoImage || !tourPhotoCount) return;
+      activeTourPhotoIndex = (index + activeTourPhotos.length) % activeTourPhotos.length;
+      tourPhotoImage.src = activeTourPhotos[activeTourPhotoIndex];
+      tourPhotoImage.alt = `Photo ${activeTourPhotoIndex + 1} of ${activeTourPhotos.length}`;
+      tourPhotoCount.textContent = `${activeTourPhotoIndex + 1} / ${activeTourPhotos.length}`;
+    }
+
+    if (tourLightbox) {
+      const btnClose = document.getElementById('tourPhotoClose');
+      const btnPrev = document.getElementById('tourPhotoPrev');
+      const btnNext = document.getElementById('tourPhotoNext');
+      if (btnClose) btnClose.addEventListener('click', () => tourLightbox.close());
+      if (btnPrev) btnPrev.addEventListener('click', () => showTourPhoto(activeTourPhotoIndex - 1));
+      if (btnNext) btnNext.addEventListener('click', () => showTourPhoto(activeTourPhotoIndex + 1));
+      tourLightbox.addEventListener('click', event => { if (event.target === tourLightbox) tourLightbox.close(); });
+      tourLightbox.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft') { event.preventDefault(); showTourPhoto(activeTourPhotoIndex - 1); }
+        if (event.key === 'ArrowRight') { event.preventDefault(); showTourPhoto(activeTourPhotoIndex + 1); }
+      });
+    }
+
+    function bindGalleryLightbox(container, photos) {
+      activeTourPhotos = photos;
+      container.querySelectorAll('[data-gallery-index]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          showTourPhoto(Number(btn.dataset.galleryIndex || 0));
+          if (tourLightbox && typeof tourLightbox.showModal === 'function') tourLightbox.showModal();
+        });
+      });
+    }
+
     function renderPlaceholderTour(slug) {
       const number = Number((slug.match(/untitled-(\d+)/) || [])[1] || 0);
       const title = `Untitled Tour ${String(number).padStart(2, '0')}`;
@@ -2454,6 +2807,12 @@
         const sourceImage = cards[0].querySelector('img');
         const detailImage = rendered.querySelector('#tourDetailHeroImage');
         if (sourceImage && detailImage) detailImage.src = sourceImage.currentSrc || sourceImage.src;
+      } else if (slug === secondTourId) {
+        rendered.innerHTML = renderSecondTour();
+        bindGalleryLightbox(rendered, secondTourPhotos);
+      } else if (slug === thirdTourId) {
+        rendered.innerHTML = renderThirdTour();
+        bindGalleryLightbox(rendered, thirdTourPhotos);
       } else {
         rendered.innerHTML = renderPlaceholderTour(slug);
       }
