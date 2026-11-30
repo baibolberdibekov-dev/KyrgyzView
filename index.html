@@ -388,14 +388,14 @@
 
     /* ─── SECTION HEADER ─────────────────────────────────── */
     .s-head {
-      text-align: center; margin-bottom: clamp(44px, 6vw, 72px);
+      text-align: center; margin-bottom: clamp(22px, 3vw, 36px);
     }
     .s-head__kicker {
       display: inline-flex; align-items: center; gap: 12px;
       font-family: var(--f-body); font-weight: 600; font-size: 12px;
       letter-spacing: .2em; text-transform: uppercase;
       color: var(--c-brown);
-      margin-bottom: 14px;
+      margin-bottom: 8px;
     }
     .s-head__kicker::before, .s-head__kicker::after {
       content: '';
@@ -416,7 +416,7 @@
     .s-head__title em { font-style: italic; color: var(--c-gold); }
 
     .s-head__sub {
-      margin-top: 12px;
+      margin-top: 8px;
       font-size: clamp(15px, 1.4vw, 19px); font-weight: 300;
       color: rgba(28,20,16,.55);
       line-height: 1.65;
@@ -425,7 +425,7 @@
 
     /* ─── WHY CHOOSE US ──────────────────────────────────── */
     .why {
-      padding: clamp(80px, 10vw, 130px) var(--gutter);
+      padding: clamp(40px, 5vw, 65px) var(--gutter);
       background: var(--c-cream);
       position: relative;
     }
@@ -531,7 +531,7 @@
     /* Review carousel navigation */
     .review-slider-nav {
       display: flex; align-items: center; justify-content: center; gap: 14px;
-      margin-top: 32px;
+      margin-top: 20px;
     }
     .review-slider-btn {
       width: 50px; height: 50px; border-radius: 50%;
@@ -700,7 +700,7 @@
 
     /* ─── EXPERIENCE STRIP ───────────────────────────────── */
     .experiences {
-      padding: clamp(80px, 10vw, 130px) var(--gutter);
+      padding: clamp(40px, 5vw, 65px) var(--gutter);
       background: var(--c-cream-dark);
       position: relative;
       overflow: hidden;
@@ -770,7 +770,7 @@
 
     /* ─── HOW IT WORKS ───────────────────────────────────── */
     .how {
-      padding: clamp(80px, 10vw, 130px) var(--gutter);
+      padding: clamp(40px, 5vw, 65px) var(--gutter);
       background: var(--c-cream);
       position: relative; overflow: hidden;
     }
@@ -844,7 +844,7 @@
     /* ─── REVIEWS ────────────────────────────────────────── */
     .review-strip {
       background: var(--c-earth);
-      padding: clamp(64px, 8vw, 100px) var(--gutter);
+      padding: clamp(32px, 4vw, 50px) var(--gutter);
       position: relative; overflow: hidden;
     }
     .review-strip::before {
@@ -937,7 +937,7 @@
     /* ─── CONTACTS ───────────────────────────────────────── */
     .contacts {
       background: var(--c-earth-mid);
-      padding: clamp(80px, 10vw, 130px) var(--gutter);
+      padding: clamp(40px, 5vw, 65px) var(--gutter);
       position: relative; overflow: hidden;
     }
     .contacts::after {
@@ -1024,7 +1024,7 @@
     /* ─── FOOTER ─────────────────────────────────────────── */
     footer {
       background: var(--c-earth);
-      padding: 52px var(--gutter) 36px;
+      padding: 32px var(--gutter) 24px;
       border-top: 1px solid rgba(212,168,67,.12);
     }
     .footer__inner {
@@ -1236,7 +1236,7 @@
       .exp__card__body { padding: 16px 18px 20px; }
 
       /* how */
-      .how { padding: clamp(52px, 8vw, 90px) var(--gutter); }
+      .how { padding: clamp(26px, 4vw, 45px) var(--gutter); }
       .how__step { grid-template-columns: 38px 1fr; gap: 12px; }
       .how__step__num { font-size: 30px; }
       .how__aside__card { padding: 22px 18px; }
@@ -1266,7 +1266,7 @@
     /* ─── OUR BEST SELLING TOURS ────────────────────────── */
     .tours {
       scroll-margin-top: var(--nav-h);
-      padding: clamp(76px, 9vw, 116px) var(--gutter) clamp(80px, 10vw, 128px);
+      padding: clamp(38px, 4.5vw, 58px) var(--gutter) clamp(40px, 5vw, 64px);
       background: var(--c-cream-dark);
       position: relative;
       overflow: hidden;
@@ -1281,7 +1281,7 @@
       pointer-events: none;
     }
     .tours__inner { max-width: var(--max-w); margin: 0 auto; position: relative; }
-    .tours .s-head { margin-bottom: clamp(34px, 4.5vw, 54px); }
+    .tours .s-head { margin-bottom: clamp(18px, 2.2vw, 28px); }
 
     .tours__grid {
       display: grid;
@@ -1398,7 +1398,7 @@
     /* ─── TOUR DETAIL PAGE ──────────────────────────────── */
     .tour-detail-page {
       min-height: 70vh;
-      padding: calc(var(--nav-h) + 30px) var(--gutter) 100px;
+      padding: calc(var(--nav-h) + 18px) var(--gutter) 52px;
       background: var(--c-cream);
     }
     .tour-detail__inner { width: 100%; max-width: 1120px; margin: 0 auto; }
@@ -1421,8 +1421,8 @@
     .tour-detail__eyebrow { display: inline-block; margin-bottom: 15px; color: var(--c-gold-light); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
     .tour-detail__title { font-family: var(--f-display); font-size: clamp(30px, 4.8vw, 58px); line-height: 1.08; font-weight: 900; letter-spacing: -.025em; }
     .tour-detail__subtitle { color: rgba(255,255,255,.77); font-size: 14px; line-height: 1.65; margin-top: 14px; max-width: 650px; }
-    .tour-detail__section { padding: clamp(42px, 6vw, 68px) 0 0; }
-    .tour-detail__section-head { margin-bottom: 24px; }
+    .tour-detail__section { padding: clamp(22px, 3vw, 34px) 0 0; }
+    .tour-detail__section-head { margin-bottom: 16px; }
     .tour-detail__kicker { color: var(--c-brown); font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; margin-bottom: 9px; }
     .tour-detail__heading { color: var(--c-earth); font-family: var(--f-display); font-size: clamp(25px, 3vw, 36px); line-height: 1.15; font-weight: 700; }
     .tour-detail__lead { max-width: 900px; color: rgba(28,20,16,.72); font-size: 15px; line-height: 1.85; }
@@ -1540,7 +1540,7 @@
       font-size: 11px; text-align: center;
       font-variant-numeric: tabular-nums;
     }
-    .tour-detail__note { margin-top: 42px; padding: 28px 30px; border-left: 3px solid var(--c-gold); background: var(--c-cream-dark); border-radius: 0 14px 14px 0; }
+    .tour-detail__note { margin-top: 24px; padding: 28px 30px; border-left: 3px solid var(--c-gold); background: var(--c-cream-dark); border-radius: 0 14px 14px 0; }
     .tour-detail__note strong { display: block; color: var(--c-earth); font-family: var(--f-display); font-size: 19px; margin-bottom: 7px; }
     .tour-detail__note p { color: rgba(28,20,16,.65); font-size: 13px; line-height: 1.75; }
     .tour-detail__contact { display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; padding: 13px 22px; border-radius: 999px; color: var(--c-earth); background: var(--c-gold); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; transition: background .2s, transform .25s; }
@@ -1557,11 +1557,11 @@
       .tour-detail__timeline--3 { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
-      .tours { padding-top: 72px; padding-bottom: 82px; }
+      .tours { padding-top: 36px; padding-bottom: 42px; }
       .tours__grid { grid-template-columns: 1fr; gap: 16px; }
       .tour-card__media { aspect-ratio: 4 / 3.2; }
       .tour-card__title { font-size: 18px; }
-      .tour-detail-page { padding-top: calc(var(--nav-h) + 17px); padding-bottom: 70px; }
+      .tour-detail-page { padding-top: calc(var(--nav-h) + 12px); padding-bottom: 38px; }
       .tour-detail__hero { min-height: 430px; border-radius: 15px; }
       .tour-detail__hero-copy { padding: 26px 22px; }
       .tour-detail__title { font-size: 32px; }
@@ -1711,72 +1711,77 @@
         </div>
       </a>
 
-          <a class="tour-card tour-card--placeholder" href="#tour/untitled-4" data-tour-id="untitled-4" aria-label="Open Upcoming Tour">
-            <div class="tour-card__media tour-card__media--empty">
-              <div class="tour-card__placeholder-art" aria-hidden="true"><span class="tour-card__placeholder-mark">✳</span><span class="tour-card__placeholder-caption">Photo coming soon</span></div>
-              <span class="tour-card__tag">New journey</span>
-              <span class="tour-card__open" aria-hidden="true">↗</span>
-              <div class="tour-card__overlay">
-                <h3 class="tour-card__title">Upcoming Tour</h3>
-                <span class="tour-card__link">Coming soon <span aria-hidden="true">→</span></span>
-              </div>
-            </div>
-          </a>
-          <a class="tour-card tour-card--placeholder" href="#tour/untitled-5" data-tour-id="untitled-5" aria-label="Open Upcoming Tour">
-            <div class="tour-card__media tour-card__media--empty">
-              <div class="tour-card__placeholder-art" aria-hidden="true"><span class="tour-card__placeholder-mark">✳</span><span class="tour-card__placeholder-caption">Photo coming soon</span></div>
-              <span class="tour-card__tag">New journey</span>
-              <span class="tour-card__open" aria-hidden="true">↗</span>
-              <div class="tour-card__overlay">
-                <h3 class="tour-card__title">Upcoming Tour</h3>
-                <span class="tour-card__link">Coming soon <span aria-hidden="true">→</span></span>
-              </div>
-            </div>
-          </a>
-          <a class="tour-card tour-card--placeholder" href="#tour/untitled-6" data-tour-id="untitled-6" aria-label="Open Upcoming Tour">
-            <div class="tour-card__media tour-card__media--empty">
-              <div class="tour-card__placeholder-art" aria-hidden="true"><span class="tour-card__placeholder-mark">✳</span><span class="tour-card__placeholder-caption">Photo coming soon</span></div>
-              <span class="tour-card__tag">New journey</span>
-              <span class="tour-card__open" aria-hidden="true">↗</span>
-              <div class="tour-card__overlay">
-                <h3 class="tour-card__title">Upcoming Tour</h3>
-                <span class="tour-card__link">Coming soon <span aria-hidden="true">→</span></span>
-              </div>
-            </div>
-          </a>
-          <a class="tour-card tour-card--placeholder" href="#tour/untitled-7" data-tour-id="untitled-7" aria-label="Open Upcoming Tour">
-            <div class="tour-card__media tour-card__media--empty">
-              <div class="tour-card__placeholder-art" aria-hidden="true"><span class="tour-card__placeholder-mark">✳</span><span class="tour-card__placeholder-caption">Photo coming soon</span></div>
-              <span class="tour-card__tag">New journey</span>
-              <span class="tour-card__open" aria-hidden="true">↗</span>
-              <div class="tour-card__overlay">
-                <h3 class="tour-card__title">Upcoming Tour</h3>
-                <span class="tour-card__link">Coming soon <span aria-hidden="true">→</span></span>
-              </div>
-            </div>
-          </a>
-          <a class="tour-card tour-card--placeholder" href="#tour/untitled-8" data-tour-id="untitled-8" aria-label="Open Upcoming Tour">
-            <div class="tour-card__media tour-card__media--empty">
-              <div class="tour-card__placeholder-art" aria-hidden="true"><span class="tour-card__placeholder-mark">✳</span><span class="tour-card__placeholder-caption">Photo coming soon</span></div>
-              <span class="tour-card__tag">New journey</span>
-              <span class="tour-card__open" aria-hidden="true">↗</span>
-              <div class="tour-card__overlay">
-                <h3 class="tour-card__title">Upcoming Tour</h3>
-                <span class="tour-card__link">Coming soon <span aria-hidden="true">→</span></span>
-              </div>
-            </div>
-          </a>
-          <a class="tour-card tour-card--placeholder" href="#tour/untitled-9" data-tour-id="untitled-9" aria-label="Open Upcoming Tour">
-            <div class="tour-card__media tour-card__media--empty">
-              <div class="tour-card__placeholder-art" aria-hidden="true"><span class="tour-card__placeholder-mark">✳</span><span class="tour-card__placeholder-caption">Photo coming soon</span></div>
-              <span class="tour-card__tag">New journey</span>
-              <span class="tour-card__open" aria-hidden="true">↗</span>
-              <div class="tour-card__overlay">
-                <h3 class="tour-card__title">Upcoming Tour</h3>
-                <span class="tour-card__link">Coming soon <span aria-hidden="true">→</span></span>
-              </div>
-            </div>
-          </a>
+      <a class="tour-card" href="#tour/ala-kul-lake-alpine-trek" data-tour-id="ala-kul-lake-alpine-trek" aria-label="Open 4-Day Ala-Kul Lake Alpine Trekking Tour: Glacial Peaks, High Passes &amp; Hot Springs">
+        <div class="tour-card__media">
+          <img class="tour-card__image" src="images/IMG_7490.jpeg" alt="4-Day Ala-Kul Lake Alpine Trekking Tour: Glacial Peaks, High Passes &amp; Hot Springs" loading="lazy" />
+          <span class="tour-card__tag">4 Days / 3 Nights</span>
+          <span class="tour-card__open" aria-hidden="true">↗</span>
+          <div class="tour-card__overlay">
+            <h3 class="tour-card__title">4-Day Ala-Kul Lake Alpine Trekking Tour: Glacial Peaks, High Passes &amp; Hot Springs</h3>
+            <span class="tour-card__link">Explore tour <span aria-hidden="true">→</span></span>
+          </div>
+        </div>
+      </a>
+
+      <a class="tour-card" href="#tour/nomad-horseback-expedition" data-tour-id="nomad-horseback-expedition" aria-label="Open 6-Day Nomad Horseback Expedition: High Mountain Passes, Alpine Lakes &amp; Hot Springs">
+        <div class="tour-card__media">
+          <img class="tour-card__image" src="images/hoto_8301458688539714586.jpg" alt="6-Day Nomad Horseback Expedition: High Mountain Passes, Alpine Lakes &amp; Hot Springs" loading="lazy" />
+          <span class="tour-card__tag">6 Days / 5 Nights</span>
+          <span class="tour-card__open" aria-hidden="true">↗</span>
+          <div class="tour-card__overlay">
+            <h3 class="tour-card__title">6-Day &ldquo;Nomad&rdquo; Horseback Expedition: High Mountain Passes, Alpine Lakes &amp; Hot Springs</h3>
+            <span class="tour-card__link">Explore tour <span aria-hidden="true">→</span></span>
+          </div>
+        </div>
+      </a>
+
+      <a class="tour-card" href="#tour/winter-overland-expedition" data-tour-id="winter-overland-expedition" aria-label="Open 6-Day Winter Overland Expedition: Snowy Canyons, Issyk-Kul &amp; Karakol Winter Wonderland">
+        <div class="tour-card__media">
+          <img class="tour-card__image" src="images/C_0030.JPG" alt="6-Day Winter Overland Expedition: Snowy Canyons, Issyk-Kul &amp; Karakol Winter Wonderland" loading="lazy" />
+          <span class="tour-card__tag">6 Days / 5 Nights</span>
+          <span class="tour-card__open" aria-hidden="true">↗</span>
+          <div class="tour-card__overlay">
+            <h3 class="tour-card__title">6-Day Winter Overland Expedition: Snowy Canyons, Issyk-Kul &amp; Karakol Winter Wonderland</h3>
+            <span class="tour-card__link">Explore tour <span aria-hidden="true">→</span></span>
+          </div>
+        </div>
+      </a>
+
+      <a class="tour-card" href="#tour/best-of-kyrgyzstan-overland" data-tour-id="best-of-kyrgyzstan-overland" aria-label="Open 8-Day Best of Kyrgyzstan Overland Expedition: Canyons, Alpine Lakes &amp; Nomadic Heritage">
+        <div class="tour-card__media">
+          <img class="tour-card__image" src="images/MG_1555.jpeg" alt="8-Day Best of Kyrgyzstan Overland Expedition: Canyons, Alpine Lakes &amp; Nomadic Heritage" loading="lazy" />
+          <span class="tour-card__tag">8 Days / 7 Nights</span>
+          <span class="tour-card__open" aria-hidden="true">↗</span>
+          <div class="tour-card__overlay">
+            <h3 class="tour-card__title">8-Day Best of Kyrgyzstan Overland Expedition: Canyons, Alpine Lakes &amp; Nomadic Heritage</h3>
+            <span class="tour-card__link">Explore tour <span aria-hidden="true">→</span></span>
+          </div>
+        </div>
+      </a>
+
+      <a class="tour-card" href="#tour/seven-lakes-expedition" data-tour-id="seven-lakes-expedition" aria-label="Open 11-Day Seven Lakes of Kyrgyzstan Expedition: Issyk-Kul, Ala-Kul, Kol-Tor, Kol-Ukok, Song-Kul, Kel-Suu &amp; Chatyr-Kul">
+        <div class="tour-card__media">
+          <img class="tour-card__image" src="images/pladen_3174.jpg" alt="11-Day Seven Lakes of Kyrgyzstan Expedition: Issyk-Kul, Ala-Kul, Kol-Tor, Kol-Ukok, Song-Kul, Kel-Suu &amp; Chatyr-Kul" loading="lazy" />
+          <span class="tour-card__tag">11 Days / 10 Nights</span>
+          <span class="tour-card__open" aria-hidden="true">↗</span>
+          <div class="tour-card__overlay">
+            <h3 class="tour-card__title">11-Day Seven Lakes of Kyrgyzstan Expedition: Issyk-Kul, Ala-Kul, Kol-Tor, Kol-Ukok, Song-Kul, Kel-Suu &amp; Chatyr-Kul</h3>
+            <span class="tour-card__link">Explore tour <span aria-hidden="true">→</span></span>
+          </div>
+        </div>
+      </a>
+
+      <a class="tour-card" href="#tour/grand-kyrgyzstan-expedition" data-tour-id="grand-kyrgyzstan-expedition" aria-label="Open 12-Day Grand Kyrgyzstan Expedition: Canyons, Alpine Lakes, High Passes &amp; Nomadic Culture">
+        <div class="tour-card__media">
+          <img class="tour-card__image" src="images/B.Opladen_3174.jpg" alt="12-Day Grand Kyrgyzstan Expedition: Canyons, Alpine Lakes, High Passes &amp; Nomadic Culture" loading="lazy" />
+          <span class="tour-card__tag">12 Days / 11 Nights</span>
+          <span class="tour-card__open" aria-hidden="true">↗</span>
+          <div class="tour-card__overlay">
+            <h3 class="tour-card__title">12-Day Grand Kyrgyzstan Expedition: Canyons, Alpine Lakes, High Passes &amp; Nomadic Culture</h3>
+            <span class="tour-card__link">Explore tour <span aria-hidden="true">→</span></span>
+          </div>
+        </div>
+      </a>
     </div>
   </div>
 </section>
@@ -1866,7 +1871,7 @@
 <section class="how" aria-labelledby="how-h">
   <div class="how__inner">
     <div data-reveal="left">
-      <div class="s-head" style="text-align:left; margin-bottom:40px;">
+      <div class="s-head" style="text-align:left; margin-bottom:20px;">
         <div class="s-head__kicker">Process</div>
         <h2 class="s-head__title" id="how-h">How It <em>Works</em></h2>
       </div>
@@ -2751,6 +2756,809 @@
         </section>
       `;
     }
+
+    const extraTours = {
+      'ala-kul-lake-alpine-trek': {
+        eyebrow: '4 Days / 3 Nights · Karakol, Kyrgyzstan',
+        title: '4-Day Ala-Kul Lake Alpine Trekking Tour: Glacial Peaks, High Passes &amp; Hot Springs',
+        heroImage: 'images/IMG_7490.jpeg',
+        heroAlt: '4-Day Ala-Kul Lake Alpine Trekking Tour: Glacial Peaks, High Passes & Hot Springs',
+        facts: [
+          {
+            label: 'Best Season',
+            value: 'June – September',
+            note: '(peak snow-free trekking conditions across Ala-Kul Pass; late June to early September offers the clearest trails and warmest weather, while early June and late September may have residual snow at higher elevations)'
+          },
+          { label: 'Duration', value: '4 Days / 3 Nights' },
+          { label: 'Difficulty', value: 'Level 4 – Challenging', note: '(Max Altitude: 3,920 m)' },
+          { label: 'Start / End Point', value: 'Karakol, Kyrgyzstan' }
+        ],
+        descriptions: [
+          'Embark on one of the most iconic high-altitude trekking expeditions in the Central Tian-Shan, starting and ending in Karakol. Accompanied by an experienced English-speaking mountain trekking guide, this classic 4-day route takes you deep into the dramatic Terskey Ala-Too mountain range, combining challenging alpine trails, cozy mountain yurt camps, and soothing natural hot springs.',
+          'Your adventure begins in the dense spruce forests and alpine meadows of Karakol Gorge, ascending to the atmospheric wooden shelters of Sirota Camp. From there, climb rocky glacial moraines to reach the vivid turquoise waters of Lake Ala-Kul (3,560 m) before conquering the panoramic Ala-Kul Pass at 3,920 meters above sea level. Descending through the tranquil Kel-Dike Valley into the lush Altyn-Arashan Valley, you will reward your legs in natural mineral sulfur hot springs before following the rushing Arashan River back down to Karakol.'
+        ],
+        route: 'Karakol – Karakol Gorge – Sirota Camp – Ala-Kul Lake – Ala-Kul Pass – Kel-Dike Valley – Altyn-Arashan – Ak-Suu (Lesnoe) – Karakol',
+        days: [
+          {
+            label: 'Day 1',
+            title: 'Karakol – Karakol Gorge – Sirota Camp',
+            paragraphs: [
+              'Morning pickup in Karakol and transfer to the entrance of <strong>Karakol Gorge</strong>.',
+              'Hike along the rushing Karakol River through scenic alpine meadows and dense spruce forests before turning into the Ala-Kul side valley (~15 km | 5–6 hours hiking | +800 m elevation gain).',
+              '<strong>Overnight:</strong> Dinner and overnight stay at the yurt camp at <strong>Sirota Camp</strong> (2,800 m).'
+            ]
+          },
+          {
+            label: 'Day 2',
+            title: 'Sirota Camp – Ala-Kul Lake – Ala-Kul Pass – Kel-Dike Valley',
+            paragraphs: [
+              'Ascend steep, rocky moraine terrain from Sirota Camp to the edge of glacial <strong>Ala-Kul Lake</strong> (3,560 m), taking time to admire its shifting turquoise colors beneath snow-capped peaks.',
+              'Continue climbing along the mountain ridge up to <strong>Ala-Kul Pass</strong> (3,920 m) for sweeping panoramic vistas of the Terskey Ala-Too range.',
+              'Begin a steep descent into the peaceful <strong>Kel-Dike Valley</strong> (~11 km | 6–7 hours hiking | +1,120 m gain / -820 m loss).',
+              '<strong>Overnight:</strong> Dinner and overnight stay at a yurt camp in <strong>Kel-Dike Valley</strong> (3,100 m).'
+            ]
+          },
+          {
+            label: 'Day 3',
+            title: 'Kel-Dike Valley – Altyn-Arashan Valley',
+            paragraphs: [
+              'Trek downhill through green alpine pastures following the Kel-Dike stream toward the famous <strong>Altyn-Arashan Valley</strong> (~10 km | 3–4 hours hiking | -500 m elevation loss).',
+              'Check into a mountain yurt camp or guesthouse and spend the afternoon relaxing in natural thermal mineral sulfur hot springs.',
+              '<strong>Overnight:</strong> Dinner and overnight stay in <strong>Altyn-Arashan</strong> (2,600 m).'
+            ]
+          },
+          {
+            label: 'Day 4',
+            title: 'Altyn-Arashan – Lesnoe (Ak-Suu) – Karakol',
+            paragraphs: [
+              'Enjoy a peaceful final mountain morning after breakfast in Altyn-Arashan.',
+              'Hike down along the rushing Arashan River through a dramatic canyon to <strong>Lesnoe in Ak-Suu village</strong> (~12 km | 3–4 hours hiking; optional 4x4 UAZ "Bukhanka" descent available upon request).',
+              'Meet your transfer vehicle at the gorge exit and return to <strong>Karakol</strong> town (end of tour services).'
+            ]
+          }
+        ],
+        highlights: [
+          '<strong>Lakes &amp; Passes:</strong> High-altitude glacial Ala-Kul Lake (3,560 m) and panoramic Ala-Kul Pass (3,920 m).',
+          '<strong>Gorges &amp; Valleys:</strong> Forested Karakol Gorge, atmospheric Sirota Camp (2,800 m), tranquil Kel-Dike Valley (3,100 m), and the lush alpine paradise of Altyn-Arashan (2,600 m).',
+          '<strong>Natural Wonders:</strong> Towering snow-covered peaks of the Terskey Ala-Too range and natural geothermal sulfur hot springs.'
+        ],
+        activities: [
+          '<strong>Alpine Trekking:</strong> Guided 4-day high-altitude mountain trek across rocky moraines, alpine meadows, and river canyons with an experienced English-speaking trekking guide.',
+          '<strong>Mountain Camp Stays:</strong> Authentic overnight stays in traditional high-altitude yurt camps (Sirota, Kel-Dike, and Altyn-Arashan) with hearty camp breakfasts and dinners included.',
+          '<strong>Relaxation &amp; Optional Add-Ons:</strong> Soaking in natural hot mineral springs in Altyn-Arashan, plus optional 4x4 UAZ "Bukhanka" transfer on the final descent or extra horse support upon request.'
+        ],
+        photos: [
+          'images/IMG_7490.jpeg',
+          'images/IMG_7497.jpeg',
+          'images/IMG_7531.jpeg',
+          'images/3b4cc280-577e-4f92-9036-8aba6f5168bd.jpeg',
+          'images/62260804-f014-46ab-9c26-8c341927bfe6.jpeg',
+          'images/a2ac3246-6614-4920-a2b0-e1ba88b1f9e6.jpeg',
+          'images/ad1559c4-268b-48f3-a6c4-5bb283413e94.jpeg',
+          'images/asd.jpeg',
+          'images/b10cc475-85bd-4dfb-a034-511551907a30.jpeg'
+        ],
+        galleryLabel: '4-Day Ala-Kul Lake Alpine Trekking Tour',
+        note: 'This tour can be customized based on your fitness level and interests (including adding Bishkek transfers, extra rest days, or porter/horse support). Contact us directly!'
+      },
+
+      'nomad-horseback-expedition': {
+        eyebrow: '6 Days / 5 Nights · Karakol, Kyrgyzstan',
+        title: '6-Day &ldquo;Nomad&rdquo; Horseback Expedition: High Mountain Passes, Alpine Lakes &amp; Hot Springs',
+        heroImage: 'images/hoto_8301458688539714586.jpg',
+        heroAlt: '6-Day Nomad Horseback Expedition: High Mountain Passes, Alpine Lakes & Hot Springs',
+        facts: [
+          {
+            label: 'Best Season',
+            value: 'June – September',
+            note: '(peak summer riding conditions across high mountain passes above 3,500 m; July and August offer the warmest weather and clearest trails)'
+          },
+          { label: 'Duration', value: '6 Days / 5 Nights', note: '(Total Distance: ~100 km)' },
+          { label: 'Difficulty & Altitude', value: 'Moderate · 3,907 m', note: '(Ages 18+ | Max personal backpack weight: 8 kg | Ala-Kol Pass 3,907 m)' },
+          { label: 'Start / End Point', value: 'Karakol, Kyrgyzstan' }
+        ],
+        descriptions: [
+          'Embark on an unforgettable 6-day, 100-kilometer horseback expedition across the dramatic high-altitude landscapes of the Terskey Ala-Too range, starting and ending in Karakol. Accompanied by an experienced English-speaking guide and a skilled local horseman (wrangler), this classic nomadic route takes you far beyond roads across five towering mountain passes reaching up to 3,907 meters.',
+          'Your journey begins in the lush alpine meadows of Jyrgalan Valley, climbing over Terim-Tor and Boz-Uchuk Passes to reach crystal-clear glacial lakes above 3,500 meters and massive 30-meter waterfalls. Riding through snowy Tien Shan panoramas, river crossings, and alpine spruce forests, you will spend nights in a wilderness tent, traditional nomadic yurt camps, and a cozy mountain guesthouse in Altyn-Arashan. Along the way, ride up to the turquoise waters of Ala-Kol Lake and unwind in famous natural thermal hot springs before descending the dramatic Ak-Suu Gorge back to Karakol.'
+        ],
+        route: 'Karakol – Jyrgalan Gorge – Terim-Tor & Boz-Uchuk Passes – Almaluu – Altyn-Arashan – Ala-Kol Lake – Ak-Suu – Karakol',
+        days: [
+          {
+            label: 'Day 1',
+            title: 'Karakol – Jyrgalan Gorge',
+            paragraphs: [
+              '<strong>08:00</strong> departure from Karakol with a 60 km vehicle transfer to <strong>Jyrgalan village</strong>, where your horseback expedition begins.',
+              'Ride along a scenic mountain valley river lined with alpine meadows and natural mountain springs (~16 km | Altitude: 2,000–3,100 m).',
+              'En-route lunch, rest stops, camp dinner, and free evening time.',
+              '<strong>Overnight:</strong> Wilderness tent camp.'
+            ]
+          },
+          {
+            label: 'Day 2',
+            title: 'Jyrgalan – Terim-Tor & Boz-Uchuk Passes – Boz-Uchuk Lakes',
+            paragraphs: [
+              '<strong>08:30</strong> breakfast; <strong>09:30</strong> departure on horseback.',
+              'Cross <strong>Terim-Tor Pass</strong> (3,467 m) and descend into Turgen Valley along the river known as "Quiet Water."',
+              'After lunch, climb over <strong>Boz-Uchuk Ashuu Pass</strong> (3,362 m) to reach the high-altitude <strong>Boz-Uchuk glacial lakes</strong> situated at over 3,500 meters (~18 km | Altitude: 3,100–3,600 m).',
+              'Optional cold-water plunge in the alpine lakes, followed by dinner.',
+              '<strong>Overnight:</strong> Traditional yurt camp.'
+            ]
+          },
+          {
+            label: 'Day 3',
+            title: 'Boz-Uchuk Lakes – Ailanysh Pass – Almaluu (Ak-Suu Valley)',
+            paragraphs: [
+              '<strong>08:30</strong> breakfast; <strong>09:30</strong> departure.',
+              'Visit a dramatic waterfall at 3,500 meters elevation (over 30 m high and ~100 m wide), framed by sheer rock walls and snow-capped peaks.',
+              'After lunch, cross <strong>Ailanysh Pass</strong> (3,516 m) with sweeping panoramas of the snow-covered Tien Shan before descending into the <strong>Ak-Suu Valley</strong> (~18 km).',
+              '<strong>Overnight:</strong> Traditional yurt camp with dinner.'
+            ]
+          },
+          {
+            label: 'Day 4',
+            title: 'Almaluu – High Mountain Pass (3,600 m) – Altyn-Arashan Valley',
+            paragraphs: [
+              '<strong>08:30</strong> breakfast; <strong>09:30</strong> departure.',
+              'Cross a rugged <strong>3,600-meter mountain pass</strong>, ride through dense alpine spruce forest, and ford the Ak-Suu River while admiring views of a massive glacier (~13 km).',
+              'Picnic lunch en route and afternoon arrival in the scenic <strong>Altyn-Arashan Valley</strong>. Optional relaxation in natural geothermal hot springs.',
+              '<strong>Overnight:</strong> Mountain guesthouse in Altyn-Arashan.'
+            ]
+          },
+          {
+            label: 'Day 5',
+            title: 'Altyn-Arashan – Ala-Kol Pass (3,907 m) – Ala-Kol Lake – Eki-Chat – Altyn-Arashan',
+            paragraphs: [
+              '<strong>09:00</strong> breakfast before riding up toward glacial <strong>Ala-Kol Lake</strong>.',
+              'Cross the towering <strong>3,907-meter pass</strong> for breathtaking panoramic mountain views, enjoy lunch in nature, and visit the waterfall and glacier at <strong>Eki-Chat</strong> (~15 km).',
+              'Return to Altyn-Arashan in the late afternoon for dinner.',
+              '<strong>Overnight:</strong> Mountain guesthouse in Altyn-Arashan.'
+            ]
+          },
+          {
+            label: 'Day 6',
+            title: 'Altyn-Arashan – Ak-Suu Gorge – Karakol',
+            paragraphs: [
+              '<strong>09:00</strong> breakfast, followed by a visit to the famous local thermal hot springs—"Swallow’s Nest" (Lastochkino Gnezdo) and "Frog Princess" (Printsessa Lyagushka).',
+              'Enjoy lunch before beginning the final descent through one of Kyrgyzstan’s most scenic gorges alongside the powerful <strong>Ak-Suu River</strong> (~20 km).',
+              'Meet your transfer vehicle at the Ak-Suu River exit and drive back to <strong>Karakol</strong> (end of tour services).'
+            ]
+          }
+        ],
+        highlights: [
+          '<strong>High Mountain Passes:</strong> Five dramatic passes—Terim-Tor (3,467 m), Boz-Uchuk Ashuu (3,362 m), Ailanysh (3,516 m), a 3,600 m pass into Altyn-Arashan, and Ala-Kol Pass (3,907 m).',
+          '<strong>Alpine Lakes, Glaciers &amp; Waterfalls:</strong> High-altitude Boz-Uchuk Lakes (&gt;3,500 m), turquoise glacial Ala-Kol Lake, a 30+ m high / 100 m wide waterfall at 3,500 m, and the glacier and waterfall at Eki-Chat.',
+          '<strong>Valleys &amp; Hot Springs:</strong> Jyrgalan Gorge, Turgen Valley ("Quiet Water"), Ak-Suu Valley, Altyn-Arashan Valley, and natural thermal springs ("Swallow’s Nest" and "Frog Princess").'
+        ],
+        activities: [
+          '<strong>Multi-Day Horseback Expedition:</strong> ~100 km guided riding expedition led by an experienced English-speaking guide and dedicated local wrangler (horseman).',
+          '<strong>Authentic Nomadic &amp; Wilderness Stays:</strong> Diverse overnight experiences combining traditional yurt camps, a mountain guesthouse in Altyn-Arashan, and 1 night of wilderness tent camping.',
+          '<strong>Optional / By Choice:</strong> Soaking in natural geothermal hot springs in Altyn-Arashan and alpine lake swimming at Boz-Uchuk Lakes.'
+        ],
+        photos: [
+          'images/hoto_8301458688539714586.jpg',
+          'images/-20261128-WA0084.jpg',
+          'images/-20261128-WA0158.jpg',
+          'images/128-WA0086.jpg',
+          'images/G-20261128-WA0079.jpg',
+          'images/G-20261128-WA0089.jpg',
+          'images/G-20261128-WA0167.jpg',
+          'images/MG-20261128-WA0099.jpg',
+          'images/MG-20261128-WA0102.jpg'
+        ],
+        galleryLabel: '6-Day Nomad Horseback Expedition',
+        note: 'This tour can be customized based on your group’s riding experience and travel schedule (including Bishkek transfers or extra rest days). Contact us directly!'
+      },
+
+      'winter-overland-expedition': {
+        eyebrow: '6 Days / 5 Nights · Bishkek, Kyrgyzstan',
+        title: '6-Day Winter Overland Expedition: Snowy Canyons, Issyk-Kul &amp; Karakol Winter Wonderland',
+        heroImage: 'images/C_0030.JPG',
+        heroAlt: '6-Day Winter Overland Expedition: Snowy Canyons, Issyk-Kul & Karakol Winter Wonderland',
+        facts: [
+          {
+            label: 'Best Season',
+            value: 'December – March',
+            note: '(winter snow landscapes, Karakol ski season, frozen rivers/waterfalls, and festive late-December atmosphere)'
+          },
+          { label: 'Duration', value: '6 Days / 5 Nights' },
+          { label: 'Difficulty', value: 'Easy to Moderate', note: '(family-friendly pacing with optional snow/winter activities)' },
+          { label: 'Start / End Point', value: 'Bishkek, Kyrgyzstan' }
+        ],
+        descriptions: [
+          'Experience the magic of Kyrgyzstan in winter on a 6-day overland journey from Bishkek around Lake Issyk-Kul and back, designed to showcase snow-draped Tian Shan peaks, red canyons dusted with winter frost, ancient Silk Road heritage, and steaming thermal hot springs. Traveling with a local guide-driver, you will blend scenic winter drives, gentle walks, traditional nomadic demonstrations, and family-friendly mountain fun.',
+          'From snowy trails and the suspension bridge in Chunkurchak to golden eagle hunting in Bokonbayevo and red sandstone formations along Issyk-Kul’s southern shore, the route leads into Karakol for chairlift views, snow play, and historic wooden landmarks. Ride a classic Soviet 4x4 UAZ "Bukhanka" into snowy Altyn-Arashan for hot springs, watch winter sunsets over the unfrozen waters of Lake Issyk-Kul in Cholpon-Ata, and wrap up with ancient petroglyphs, Balykchy, and festive New Year sights in Bishkek.'
+        ],
+        route: 'Bishkek – Ala-Archa & Chunkurchak – Burana & Konorchek – Bokonbayevo – Skazka, Barskoon & Jeti-Oguz – Karakol – Altyn-Arashan & Grigoriev – Cholpon-Ata – Balykchy – Bishkek (onward to Almaty)',
+        days: [
+          {
+            label: 'Day 1',
+            title: 'Bishkek – Ala-Archa National Park – Chunkurchak Gorge – Supara Ethno Complex – Bishkek',
+            paragraphs: [
+              '<strong>Morning:</strong> Drive into <strong>Ala-Archa National Park</strong> in the snow-covered Tian Shan mountains for easy, family-friendly riverside walks, frozen river scenery, and glacier viewpoints.',
+              '<strong>Afternoon:</strong> Head to <strong>Chunkurchak Gorge</strong> to cross the panoramic suspension bridge overlooking snow-covered meadows and alpine peaks (with an optional short horseback ride nearby).',
+              '<strong>Late Afternoon:</strong> Warm up at <strong>Supara Ethno Complex</strong> with traditional Kyrgyz tea, snacks, and dinner inside cozy yurt-style architecture set in a snowy mountain valley.',
+              '<strong>Overnight:</strong> Hotel or guesthouse in Bishkek.'
+            ]
+          },
+          {
+            label: 'Day 2',
+            title: 'Bishkek – Burana Tower – Konorchek & Ak-Say Canyons – Bokonbayevo',
+            paragraphs: [
+              '<strong>Morning:</strong> Visit the 11th-century <strong>Burana Tower</strong> minaret and explore the open-air field of ancient balbal stone statues.',
+              '<strong>Midday:</strong> Stop at <strong>Konorchek Canyon</strong> along the Boom Gorge route to see dramatic red sandstone pillars and eroded formations.',
+              '<strong>Afternoon:</strong> Continue along the southern shore of Lake Issyk-Kul to <strong>Ak-Say Canyon</strong>, where wind-sculpted clay and sandstone cliffs contrast against winter snow.',
+              '<strong>Late Afternoon:</strong> Watch a live <strong>Eagle Hunting Demonstration</strong> (berkutchi on horseback) in Bokonbayevo for an up-close golden eagle showcase.',
+              '<strong>Overnight:</strong> Guesthouse in Bokonbayevo.'
+            ]
+          },
+          {
+            label: 'Day 3',
+            title: 'Bokonbayevo – Skazka Canyon – Barskoon Gorge – Jeti-Oguz – Karakol',
+            paragraphs: [
+              '<strong>Morning:</strong> Walk through <strong>Skazka (Fairy Tale) Canyon</strong> to see red-orange rock formations, dragon-like ridges, and snow-dusted cliffs.',
+              '<strong>Midday:</strong> Drive through snow-lined Tian Shan spruce forests in <strong>Barskoon Gorge</strong> to view frozen waterfall viewpoints and the Yuri Gagarin monument.',
+              '<strong>Afternoon:</strong> Visit <strong>Jeti-Oguz Gorge</strong> to see the iconic "Seven Bulls" red sandstone cliffs and Broken Heart Rock framed by winter snow.',
+              '<strong>Overnight:</strong> Arrive in <strong>Karakol</strong>, check into your hotel or guesthouse, and enjoy dinner in town.'
+            ]
+          },
+          {
+            label: 'Day 4',
+            title: 'Karakol Ski Resort & Karakol Town Sightseeing',
+            paragraphs: [
+              '<strong>Morning to Mid-Afternoon:</strong> Spend an unhurried snow day at <strong>Karakol Ski Resort</strong> with scenic chairlift rides above snowy pine forests, snow tubing, optional beginner ski lessons, snow play for kids, and lunch at the mountain cafe.',
+              '<strong>Late Afternoon:</strong> Explore Karakol town landmarks, including the historic wooden <strong>Dungan Mosque</strong> and <strong>Holy Trinity Cathedral</strong>, followed by dinner in town (including a chance to try local ashlan-fu).',
+              '<strong>Overnight:</strong> Hotel or guesthouse in Karakol.'
+            ]
+          },
+          {
+            label: 'Day 5',
+            title: 'Karakol – Altyn-Arashan Hot Springs – Grigoriev Gorge – Cholpon-Ata',
+            paragraphs: [
+              '<strong>Morning (08:30 – 13:00):</strong> Board a Soviet 4x4 UAZ "Bukhanka" for a snowy alpine canyon ride to <strong>Altyn-Arashan</strong> and soak in natural thermal hot springs surrounded by snow-covered peaks.',
+              '<strong>Midday (13:00 – 14:00):</strong> Return to Karakol for lunch.',
+              '<strong>Afternoon:</strong> Drive along the northern shore of Lake Issyk-Kul with a scenic 30-minute stop in the lower part of <strong>Grigoriev Gorge</strong> for snowy pine forest and mountain river photos.',
+              '<strong>Evening:</strong> Arrive in <strong>Cholpon-Ata</strong> to watch the winter sun set over the unfrozen alpine lake before hotel check-in.',
+              '<strong>Overnight:</strong> Hotel or guesthouse in Cholpon-Ata.'
+            ]
+          },
+          {
+            label: 'Day 6',
+            title: 'Cholpon-Ata – Ruh Ordo – Balykchy – Bishkek (Onward to Almaty)',
+            paragraphs: [
+              '<strong>Morning:</strong> Visit the <strong>Cholpon-Ata Petroglyph Museum</strong> to walk among ancient nomadic rock carvings set beneath the Kungey Alatau mountains.',
+              '<strong>Late Morning:</strong> Explore the <strong>Ruh Ordo Cultural Center</strong> along the lakefront and its piers extending over Lake Issyk-Kul.',
+              '<strong>Midday:</strong> Make a brief lakeside photo and refreshment stop in <strong>Balykchy</strong> at the western tip of Issyk-Kul before driving through Boom Gorge.',
+              '<strong>Afternoon:</strong> Enjoy a winter <strong>Bishkek City Tour</strong> taking in festive New Year decorations and landmarks at Ala-Too Square, Osh Bazaar, Victory Square, and Panfilov Park (with an option to continue onward toward Almaty in the evening/next leg if needed).'
+            ]
+          }
+        ],
+        highlights: [
+          '<strong>Canyons, Gorges &amp; Winter Scenery:</strong> Ala-Archa National Park, Chunkurchak Gorge &amp; suspension bridge, Konorchek Canyon, Ak-Say Canyon, Skazka (Fairy Tale) Canyon, Barskoon Gorge (frozen waterfall viewpoints &amp; Gagarin monument), Jeti-Oguz ("Seven Bulls" &amp; Broken Heart Rock), Altyn-Arashan, and lower Grigoriev Gorge.',
+          '<strong>Lakes, Heritage &amp; City Landmarks:</strong> Lake Issyk-Kul winter sunsets, Cholpon-Ata Petroglyph Museum, Ruh Ordo Cultural Center, Balykchy, 11th-century Burana Tower, Karakol’s wooden Dungan Mosque and Holy Trinity Cathedral, and Bishkek’s Ala-Too Square, Osh Bazaar, Victory Square, and Panfilov Park.'
+        ],
+        activities: [
+          '<strong>Winter &amp; Mountain Fun:</strong> Easy riverside walks in Ala-Archa, crossing the Chunkurchak suspension bridge, chairlift rides, snow tubing, and snow play at Karakol Ski Resort, plus a 4x4 UAZ "Bukhanka" ride and soaking in natural thermal hot springs at Altyn-Arashan.',
+          '<strong>Culture &amp; Local Flavors:</strong> Watching a golden eagle hunting (berkutchi) demonstration in Bokonbayevo, relaxing in yurt-style architecture at Supara Ethno Complex, and tasting local dishes in Karakol and Bishkek.',
+          '<strong>Optional / By Choice (Upon Request):</strong> Short horseback riding near Chunkurchak, beginner ski lessons or equipment rental at Karakol Ski Resort.'
+        ],
+        photos: [
+          'images/C_0030.JPG',
+          'images/C_0422.JPG',
+          'images/G_8728.JPG',
+          'images/MG_8545.JPG',
+          'images/SC_0002.JPG',
+          'images/SC_0424.JPG',
+          'images/026.jpeg',
+          'images/0260307-WA0087.jpg',
+          'images/wfe2.jpeg'
+        ],
+        galleryLabel: '6-Day Winter Overland Expedition',
+        note: 'This winter itinerary can be customized to your travel dates, group pace, and onward travel plans (such as adjusting ski/leisure time). Contact us directly!'
+      },
+
+      'best-of-kyrgyzstan-overland': {
+        eyebrow: '8 Days / 7 Nights · Bishkek, Kyrgyzstan',
+        title: '8-Day Best of Kyrgyzstan Overland Expedition: Canyons, Alpine Lakes &amp; Nomadic Heritage',
+        heroImage: 'images/MG_1555.jpeg',
+        heroAlt: '8-Day Best of Kyrgyzstan Overland Expedition: Canyons, Alpine Lakes & Nomadic Heritage',
+        facts: [
+          {
+            label: 'Best Season',
+            value: 'June – September',
+            note: '(ideal summer and early-autumn window for high mountain passes and yurt camps at Son-Kul and Kel-Suu)'
+          },
+          { label: 'Duration', value: '8 Days / 7 Nights' },
+          { label: 'Transport', value: 'Private 4x4 SUV', note: '(Toyota Highlander, 4Runner, or Sequoia + Soviet 4x4 UAZ "Bukhanka")' },
+          { label: 'Start / End Point', value: 'Bishkek, Kyrgyzstan' }
+        ],
+        descriptions: [
+          'Embark on an unforgettable 8-day private overland expedition across Kyrgyzstan’s most dramatic landscapes, starting and ending in Bishkek. Traveling in a reliable 4x4 SUV (Toyota Highlander, Toyota 4Runner, or Toyota Sequoia, matched to your group size) with an experienced English-speaking guide-driver, this route balances rugged off-road adventure, rich cultural encounters, and authentic Kyrgyz hospitality.',
+          'From the 11th-century Burana Tower and the sculpted cliffs of Ak-Say Canyon to a live nomadic culture show with golden eagle hunting in Bokonbaevo, the journey quickly immerses you in local traditions. Along Lake Issyk-Kul, you will explore Skazka Canyon, Barskoon’s waterfalls, Jeti-Oguz, and Kok-Jayyk before taking a classic Soviet 4x4 UAZ "Bukhanka" up to the thermal hot springs of Altyn-Arashan. Continuing across high mountain passes, you will stay in traditional yurt camps by high-altitude Son-Kul Lake and remote glacial Kel-Suu Lake, experience rural village homestays near Naryn, and return via Kok-Moynok Canyon to Bishkek.'
+        ],
+        route: 'Bishkek – Issyk-Kul – Karakol – Altyn-Arashan – Cholpon-Ata – Son-Kul – Kel-Suu – Naryn – Bishkek',
+        days: [
+          {
+            label: 'Day 1',
+            title: 'Bishkek – Burana – Ak-Say Canyon – Bokonbaevo',
+            paragraphs: [
+              'Visit the 11th-century <strong>Burana Tower</strong> historical complex and take a 1-hour scenic hike through <strong>Ak-Say Canyon</strong>.',
+              'Watch a traditional <strong>Nomadic Culture Show</strong> in Bokonbaevo featuring golden eagle hunting (Berkut-Show), Taigan hunting dogs, and archery.',
+              '<strong>Overnight:</strong> Dinner and overnight stay at a local guesthouse in Bokonbaevo.'
+            ]
+          },
+          {
+            label: 'Day 2',
+            title: 'Bokonbaevo – Skazka – Barskoon – Jeti-Oguz – Kok-Jayyk – Karakol',
+            paragraphs: [
+              'Walk among the red rock formations of <strong>Skazka (Fairy Tale) Canyon</strong> and hike into <strong>Barskoon Gorge</strong> to see the mountain waterfalls.',
+              'Visit the red sandstone formations of <strong>Jeti-Oguz</strong> ("Seven Bulls") and the alpine valley of <strong>Kok-Jayyk</strong> (Valley of Flowers).',
+              '<strong>Overnight:</strong> Guesthouse in Karakol.'
+            ]
+          },
+          {
+            label: 'Day 3',
+            title: 'Karakol Highlights – Ak-Suu – Altyn-Arashan Gorge',
+            paragraphs: [
+              'Explore Karakol’s historic landmarks, including the <strong>Holy Trinity Orthodox Church</strong> and the <strong>Dungan Mosque</strong>.',
+              'Transfer to Ak-Suu and ride a classic <strong>4x4 UAZ "Bukhanka"</strong> up to <strong>Altyn-Arashan Gorge</strong>, with 2–3 scenic nature stops and an outdoor picnic lunch along the way.',
+              '<strong>Overnight:</strong> Soak in natural thermal hot springs and stay overnight in a guesthouse or yurt in Altyn-Arashan.'
+            ]
+          },
+          {
+            label: 'Day 4',
+            title: 'Altyn-Arashan – Karakol – Semenov – Kyrchyn – Grigoriev – Cholpon-Ata',
+            paragraphs: [
+              'Descend by 4x4 UAZ "Bukhanka" back to Karakol, sample local <strong>Ashlan-Fu</strong>, and browse the lively Karakol bazaar.',
+              'Drive along the northern shore through <strong>Semenovskoe Gorge</strong>, <strong>Kyrchyn Jailoo</strong> (site of the World Nomad Games), a nomadic village, and <strong>Grigorievskoe Gorge</strong>.',
+              '<strong>Overnight:</strong> Lakeside guesthouse in Cholpon-Ata with free time by Lake Issyk-Kul.'
+            ]
+          },
+          {
+            label: 'Day 5',
+            title: 'Cholpon-Ata – Kalmak-Ashuu Pass – Son-Kul Lake',
+            paragraphs: [
+              'Drive to high-altitude <strong>Son-Kul Lake</strong> (3,016 m) across <strong>Kalmak-Ashuu Pass</strong> with panoramic mountain stops.',
+              '<strong>Overnight:</strong> Traditional yurt camp, with optional horseback riding along the alpine lakeshore.'
+            ]
+          },
+          {
+            label: 'Day 6',
+            title: 'Son-Kul – 33 Parrots Pass – Kazhyrty Waterfall – Naryn – Ak-Say Valley – Kel-Suu',
+            paragraphs: [
+              'Cross the winding <strong>33 Parrots Pass</strong> with a stop at <strong>Kazhyrty Waterfall</strong>.',
+              'Travel through Naryn into the remote high-altitude <strong>Ak-Say Valley</strong>.',
+              '<strong>Overnight:</strong> Yurt camp near Kel-Suu Lake.'
+            ]
+          },
+          {
+            label: 'Day 7',
+            title: 'Kel-Suu Lake – Naryn / Rural Village Stay',
+            paragraphs: [
+              'Ride horseback or trek to glacial <strong>Kel-Suu Lake</strong>, with an optional boat ride on the glacial waters.',
+              '<strong>Overnight:</strong> Drive in the afternoon to Naryn or a nearby rural village for an authentic local family guesthouse stay and village life experience.'
+            ]
+          },
+          {
+            label: 'Day 8',
+            title: 'Naryn – Kok-Moynok Canyon – Bishkek',
+            paragraphs: [
+              'Drive back toward Bishkek with a light hike in <strong>Kok-Moynok Canyon</strong> along the way.',
+              'Drop-off at your hotel or chosen address in <strong>Bishkek</strong>.'
+            ]
+          }
+        ],
+        highlights: [
+          '<strong>Lakes &amp; Canyons:</strong> Lake Issyk-Kul, high-altitude Son-Kul Lake (3,016 m), remote glacial Kel-Suu Lake, Ak-Say Canyon, Skazka (Fairy Tale) Canyon, and Kok-Moynok Canyon.',
+          '<strong>Gorges, Passes &amp; Waterfalls:</strong> Barskoon Gorge waterfalls, Jeti-Oguz, Kok-Jayyk Valley, Altyn-Arashan Gorge, Semenovskoe and Grigorievskoe Gorges, Kyrchyn Jailoo, Kalmak-Ashuu Pass, 33 Parrots Pass, and Kazhyrty Waterfall.',
+          '<strong>Historic &amp; Cultural Landmarks:</strong> 11th-century Burana Tower, Karakol’s Holy Trinity Orthodox Church and Dungan Mosque, Karakol bazaar, and rural village life near Naryn.'
+        ],
+        activities: [
+          '<strong>4x4 Expeditions:</strong> Private 4x4 SUV travel (Toyota Highlander, 4Runner, or Sequoia) plus a rugged 4x4 UAZ "Bukhanka" transfer to Altyn-Arashan.',
+          '<strong>Nomadic Traditions:</strong> Golden eagle hunting (Berkut-Show), Taigan dog demonstrations, and archery in Bokonbaevo, plus nights in traditional yurt camps and family homestays.',
+          '<strong>Outdoor &amp; Active:</strong> Scenic hikes in canyons and gorges, relaxing in thermal hot springs, 1–2 hours of horseback riding at Son-Kul or Kel-Suu (with optional extra horse rides), tasting Ashlan-Fu, and an optional boat ride at Kel-Suu Lake.',
+          '<strong>Optional / By Choice (Upon Request):</strong> Traditional shyrdak (felt rug) making show, traditional yurt assembly/making experience, boat ride on Kel-Suu Lake, and river rafting/boating.'
+        ],
+        photos: [
+          'images/MG_1555.jpeg',
+          'images/_8929.JPG',
+          'images/3D38-7F2B-4EAE-A367-F28A6F709FE2.jpeg',
+          'images/-4C51-816E-624CF6CA69F8.jpeg',
+          'images/7713347121056_n.jfif',
+          'images/19530736_n.jpg',
+          'images/2490935541_n.jpg',
+          'images/9-4ab8-aa61-93bdb5f6ba27.jpeg',
+          'images/e0d4-b09a-44b5-aff3-4f756c77ce17.jpeg'
+        ],
+        galleryLabel: '8-Day Best of Kyrgyzstan Overland Expedition',
+        note: 'This tour can be customized based on your interests. Contact us directly!'
+      },
+
+      'seven-lakes-expedition': {
+        eyebrow: '11 Days / 10 Nights · Bishkek, Kyrgyzstan',
+        title: '11-Day Seven Lakes of Kyrgyzstan Expedition: Issyk-Kul, Ala-Kul, Kol-Tor, Kol-Ukok, Song-Kul, Kel-Suu &amp; Chatyr-Kul',
+        heroImage: 'images/pladen_3174.jpg',
+        heroAlt: '11-Day Seven Lakes of Kyrgyzstan Expedition: Issyk-Kul, Ala-Kul, Kol-Tor, Kol-Ukok, Song-Kul, Kel-Suu & Chatyr-Kul',
+        facts: [
+          {
+            label: 'Best Season',
+            value: 'June – September',
+            note: '(peak summer and early-autumn window when high passes and remote lakes like Ala-Kul, Song-Kul, Kel-Suu, and Chatyr-Kul are accessible and yurt camps are open; July and August bring the warmest temperatures)'
+          },
+          { label: 'Duration', value: '11 Days / 10 Nights' },
+          { label: 'Difficulty', value: 'Moderate to Active', note: '(combines overland travel, mountain hikes and horseback rides, high-altitude passes, and yurt/guesthouse stays)' },
+          { label: 'Start / End Point', value: 'Bishkek, Kyrgyzstan' }
+        ],
+        descriptions: [
+          'Experience Kyrgyzstan’s most iconic alpine and glacial lakes on an 11-day expedition starting and ending in Bishkek, featuring seven distinct lakes across the Tien Shan mountains: Lake Issyk-Kul, Ala-Kul, Kol-Tor, Kol-Ukok, Song-Kul, Kel-Suu, and Chatyr-Kul. Traveling with a local guide-driver, this route links Silk Road heritage, red canyons, nomadic traditions, and remote southern frontier valleys into one unforgettable journey.',
+          'Begin at Burana Tower and Ak-Say Canyon with a golden eagle show near Lake Issyk-Kul, continue around the lake through Skazka, Barskoon, Jeti-Oguz, Kok-Jayyk, and Karakol, hike or ride to Ala-Kul Lake and Altyn-Arashan, and explore the northern shore from Semenov and Grigoriev gorges to Cholpon-Ata’s petroglyphs. Head into the central highlands via Kochkor to visit Kol-Ukok and Kol-Tor, cross Kalmak-Ashuu Pass to Song-Kul Lake, continue over 33 Parrots Pass and Kazhyrty Waterfall toward Naryn and Kel-Suu Lake, visit Tash-Rabat and Chatyr-Kul Lake, and return through Naryn and Kok-Moynok Canyon to Bishkek.'
+        ],
+        route: 'Bishkek – Burana, Issyk-Kul & Ak-Say – Skazka, Barskoon, Jeti-Oguz, Kok-Jayyk & Karakol – Altyn-Arashan & Ala-Kul – Semenov, Kyrchyn, Grigoriev & Cholpon-Ata – Kochkor, Kol-Ukok & Kol-Tor – Kalmak-Ashuu & Song-Kul – 33 Parrots, Kazhyrty, Naryn & Kel-Suu – Tash-Rabat & Chatyr-Kul – Naryn & Kok-Moynok – Bishkek',
+        days: [
+          {
+            label: 'Day 1',
+            title: 'Bishkek – Burana Tower – Issyk-Kul – Ak-Say Canyon – Bokonbaevo',
+            paragraphs: [
+              'Depart Bishkek and visit the 11th-century <strong>Burana Tower</strong> complex.',
+              'Continue toward <strong>Lake Issyk-Kul</strong> and <strong>Ak-Say Canyon</strong>, followed by a live Eagle Hunting Show (berkutchi).',
+              '<strong>Overnight:</strong> Local guesthouse or homestay in the Bokonbaevo / southern Issyk-Kul area.'
+            ]
+          },
+          {
+            label: 'Day 2',
+            title: 'Bokonbaevo – Skazka Canyon – Barskoon – Jeti-Oguz – Kok-Jayyk – Karakol',
+            paragraphs: [
+              'Explore the red rock formations of <strong>Skazka (Fairy Tale) Canyon</strong> and continue through <strong>Barskoon</strong>, <strong>Jeti-Oguz</strong>, and <strong>Kok-Jayyk</strong> valley.',
+              '<strong>Overnight:</strong> Arrive in Karakol in the evening; guesthouse or hotel in Karakol.'
+            ]
+          },
+          {
+            label: 'Day 3',
+            title: 'Karakol – Altyn-Arashan Gorge',
+            paragraphs: [
+              'Head into <strong>Altyn-Arashan Gorge</strong> on foot or by classic 4x4 UAZ "Bukhanka" (with optional thermal hot springs relaxation).',
+              '<strong>Overnight:</strong> Mountain guesthouse or yurt camp in Altyn-Arashan.'
+            ]
+          },
+          {
+            label: 'Day 4',
+            title: 'Altyn-Arashan – Ala-Kul Lake Excursion',
+            paragraphs: [
+              'Make a round-trip excursion to glacial <strong>Ala-Kul Lake</strong> on foot or by horseback.',
+              '<strong>Overnight:</strong> Return to base/camp for dinner and evening rest in the Altyn-Arashan / Karakol area.'
+            ]
+          },
+          {
+            label: 'Day 5',
+            title: 'Semenov Gorge – Kyrchyn – Grigoriev Gorge – Cholpon-Ata',
+            paragraphs: [
+              'Drive along the northern shore of Lake Issyk-Kul through <strong>Semenov Gorge</strong>, <strong>Kyrchyn</strong>, and <strong>Grigoriev Gorge</strong>.',
+              'Visit the <strong>Cholpon-Ata Petroglyphs</strong> and enjoy free time relaxing along the Issyk-Kul lakeshore.',
+              '<strong>Overnight:</strong> Lakeside guesthouse or hotel in Cholpon-Ata.'
+            ]
+          },
+          {
+            label: 'Day 6',
+            title: 'Cholpon-Ata – Kochkor – Kol-Ukok Lake',
+            paragraphs: [
+              'Travel toward <strong>Kochkor</strong> (with an optional shyrdak felt-making show upon request) and head toward <strong>Kol-Ukok Lake</strong>.',
+              '<strong>Overnight:</strong> Traditional yurt stay near Kol-Ukok Lake.'
+            ]
+          },
+          {
+            label: 'Day 7',
+            title: 'Kol-Ukok – Kol-Tor Lake Excursion – Kalmak-Ashuu Pass – Song-Kul Lake',
+            paragraphs: [
+              'Take a round-trip excursion on foot or by horseback to <strong>Kol-Tor Lake</strong>.',
+              'In the evening, head toward <strong>Song-Kul Lake</strong> (3,016 m) via <strong>Kalmak-Ashuu Pass</strong>.',
+              '<strong>Overnight:</strong> Traditional yurt camp by Song-Kul Lake.'
+            ]
+          },
+          {
+            label: 'Day 8',
+            title: 'Song-Kul Lake – 33 Parrots Pass – Kazhyrty Waterfall – Naryn – Kel-Suu Area',
+            paragraphs: [
+              'Descend over <strong>33 Parrots Pass</strong> with a stop at <strong>Kazhyrty Waterfall</strong>.',
+              'Pass through Naryn and continue toward the <strong>Kel-Suu Lake</strong> frontier region (border permit arranged in advance).',
+              '<strong>Overnight:</strong> Yurt camp in the Kel-Suu area.'
+            ]
+          },
+          {
+            label: 'Day 9',
+            title: 'Kel-Suu Lake – Tash-Rabat',
+            paragraphs: [
+              'Ride on horseback to glacial <strong>Kel-Suu Lake</strong> and return.',
+              'Drive in the afternoon toward historic <strong>Tash-Rabat</strong>.',
+              '<strong>Overnight:</strong> Yurt camp or guesthouse near Tash-Rabat.'
+            ]
+          },
+          {
+            label: 'Day 10',
+            title: 'Tash-Rabat – Chatyr-Kul Lake – Naryn',
+            paragraphs: [
+              'Make a horseback excursion toward high-altitude <strong>Chatyr-Kul Lake</strong> and return.',
+              'Drive to <strong>Naryn</strong> in the evening for dinner and overnight rest.',
+              '<strong>Overnight:</strong> Hotel or guesthouse in Naryn.'
+            ]
+          },
+          {
+            label: 'Day 11',
+            title: 'Naryn – Kok-Moynok Canyon – Bishkek',
+            paragraphs: [
+              'Drive back toward Bishkek with a stop at <strong>Kok-Moynok Canyon</strong>.',
+              'Arrive in <strong>Bishkek</strong> for drop-off at your hotel or chosen address.'
+            ]
+          }
+        ],
+        highlights: [
+          '<strong>Seven Lakes:</strong> Lake Issyk-Kul, Ala-Kul Lake, Kol-Tor Lake, Kol-Ukok Lake, high-altitude Song-Kul Lake (3,016 m), remote glacial Kel-Suu Lake, and Chatyr-Kul Lake.',
+          '<strong>Canyons, Gorges, Passes &amp; Waterfalls:</strong> Ak-Say Canyon, Skazka (Fairy Tale) Canyon, Kok-Moynok Canyon, Barskoon, Jeti-Oguz, Kok-Jayyk, Altyn-Arashan Gorge, Semenov and Grigoriev gorges, Kyrchyn, Kalmak-Ashuu Pass, 33 Parrots Pass, Kazhyrty Waterfall, and Tash-Rabat.',
+          '<strong>Heritage &amp; Culture:</strong> 11th-century Burana Tower, golden eagle hunting demonstration (berkutchi), and Cholpon-Ata Petroglyphs.'
+        ],
+        activities: [
+          '<strong>Trekking, Riding &amp; Overland Travel:</strong> Multi-day overland expedition, hiking or riding to Ala-Kul Lake and Kol-Tor Lake, horseback riding to Kel-Suu Lake and Chatyr-Kul Lake, reaching Altyn-Arashan on foot or by 4x4 UAZ "Bukhanka," and exploring canyons and passes.',
+          '<strong>Lakeshore, Hot Springs &amp; Yurt Stays:</strong> Relaxing along the Issyk-Kul shore, optional thermal hot springs at Altyn-Arashan, and nights in traditional yurt camps and local guesthouses.',
+          '<strong>Optional / By Choice (Upon Request):</strong> Traditional shyrdak felt-making show in Kochkor.'
+        ],
+        photos: [
+          'images/pladen_3174.jpg',
+          'images/G_1386.jpeg',
+          'images/G_8927.JPG',
+          'images/MG_1171.jpeg',
+          'images/_1173.jpeg',
+          'images/3.07 (1).jpeg',
+          'images/B.Opladen_3161.jpg',
+          'images/181238606258104_n.jpg',
+          'images/03.08.jpeg'
+        ],
+        galleryLabel: '11-Day Seven Lakes of Kyrgyzstan Expedition',
+        note: 'This 11-day seven-lakes itinerary can be customized to your preferred pace, hiking vs. horseback options, and travel dates. Contact us directly!'
+      },
+
+      'grand-kyrgyzstan-expedition': {
+        eyebrow: '12 Days / 11 Nights · Bishkek, Kyrgyzstan',
+        title: '12-Day Grand Kyrgyzstan Expedition: Canyons, Alpine Lakes, High Passes &amp; Nomadic Culture',
+        heroImage: 'images/B.Opladen_3174.jpg',
+        heroAlt: '12-Day Grand Kyrgyzstan Expedition: Canyons, Alpine Lakes, High Passes & Nomadic Culture',
+        facts: [
+          {
+            label: 'Best Season',
+            value: 'June – September',
+            note: '(peak summer and early-autumn window when high passes like Kalmak-Ashuu, 33 Parrots, and trails around Ala-Kul, Kel-Suu, and Chatyr-Kul are accessible; July and August bring the warmest weather)'
+          },
+          { label: 'Duration', value: '12 Days / 11 Nights' },
+          { label: 'Difficulty', value: 'Moderate to Active', note: '(comprehensive grand expedition combining 4x4 travel, horseback riding, canyon/mountain walks, and high-altitude stays)' },
+          { label: 'Start / End Point', value: 'Bishkek, Kyrgyzstan' }
+        ],
+        descriptions: [
+          'Experience the full spectrum of Kyrgyzstan’s landscapes and nomadic traditions on an epic 12-day grand expedition from Bishkek. Traveling with a local guide-driver across valleys, red canyons, alpine lakes, and remote southern frontier highlands, this comprehensive route brings together the country’s most celebrated natural wonders and cultural encounters in one cohesive journey.',
+          'Begin with Silk Road heritage at Burana Tower and horseback riding in Chon-Kemin, continue through Konorchek and Ak-Say canyons with golden eagle hunting in Bokonbaevo, and circle Lake Issyk-Kul from Skazka, Barskoon, and Jeti-Oguz to Karakol, Altyn-Arashan hot springs, Ala-Kul Lake, and Cholpon-Ata. From there, cross into the heart of the Tien Shan via Kochkor and Kalmak-Ashuu Pass to Son-Kul Lake, traverse 33 Parrots Pass and Kazhyrty Waterfall toward Naryn and Kok-Kiya, visit glacial Kel-Suu Lake and Bash-Kayyndy gorge, hike or ride to Shar Waterfall and Tash-Rabat, ride out to Chatyr-Kul Lake, and return through Naryn and Kok-Moynok Canyon to Bishkek.'
+        ],
+        route: 'Bishkek – Burana & Chon-Kemin – Konorchek, Kyzyl-Tuu & Ak-Say – Skazka, Barskoon, Jeti-Oguz & Kok-Jayyk – Karakol – Altyn-Arashan & Ala-Kul – Semenov, Grigoriev & Cholpon-Ata – Kochkor, Kalmak-Ashuu & Son-Kul – 33 Parrots, Kazhyrty & Kok-Kiya – Kel-Suu & Bash-Kayyndy – Shar Waterfall & Tash-Rabat – Chatyr-Kul – Naryn & Kok-Moynok – Bishkek',
+        days: [
+          {
+            label: 'Day 1',
+            title: 'Bishkek – Burana Tower – Chon-Kemin Valley',
+            paragraphs: [
+              'Depart Bishkek and visit the historic 11th-century <strong>Burana Tower</strong> complex.',
+              'Continue into <strong>Chon-Kemin Valley</strong> for a 2–3 hour horseback ride through scenic valley meadows and foothills.',
+              '<strong>Overnight:</strong> Local guesthouse or homestay in Chon-Kemin.'
+            ]
+          },
+          {
+            label: 'Day 2',
+            title: 'Chon-Kemin – Konorchek Canyon – Kyzyl-Tuu – Ak-Say Canyon – Bokonbaevo',
+            paragraphs: [
+              'Head toward Boom Gorge to explore <strong>Konorchek Canyon</strong>’s rock formations.',
+              'Stop in <strong>Kyzyl-Tuu</strong> (with an optional traditional yurt-making demonstration upon request) and continue along the southern shore to <strong>Ak-Say Canyon</strong>.',
+              'Watch a live <strong>Eagle Hunting Show</strong> (berkutchi) in Bokonbaevo.',
+              '<strong>Overnight:</strong> Guesthouse in Bokonbaevo.'
+            ]
+          },
+          {
+            label: 'Day 3',
+            title: 'Bokonbaevo – Skazka Canyon – Barskoon Waterfalls – Jeti-Oguz – Kok-Jayyk – Karakol',
+            paragraphs: [
+              'Walk through the red sandstone formations of <strong>Skazka (Fairy Tale) Canyon</strong> and visit the waterfalls in <strong>Barskoon Gorge</strong>.',
+              'Continue past <strong>Jeti-Oguz</strong> ("Seven Bulls") and <strong>Kok-Jayyk</strong> ("Valley of Flowers") en route to Karakol.',
+              '<strong>Overnight:</strong> Guesthouse or hotel in Karakol.'
+            ]
+          },
+          {
+            label: 'Day 4',
+            title: 'Karakol – Ak-Suu – Altyn-Arashan Gorge & Hot Springs',
+            paragraphs: [
+              'Transfer from Karakol to Ak-Suu and ride a classic <strong>4x4 UAZ "Bukhanka"</strong> up into <strong>Altyn-Arashan Gorge</strong>.',
+              'Relax and soak in natural thermal hot springs surrounded by alpine peaks.',
+              '<strong>Overnight:</strong> Mountain guesthouse or yurt camp in Altyn-Arashan.'
+            ]
+          },
+          {
+            label: 'Day 5',
+            title: 'Altyn-Arashan – Ala-Kul Lake Excursion',
+            paragraphs: [
+              'Ride on horseback up toward glacial <strong>Ala-Kul Lake</strong> combined with a 1–2 hour hike along the alpine trail/lakeshore.',
+              'Return to base/camp for dinner and evening rest.',
+              '<strong>Overnight:</strong> Mountain guesthouse or yurt camp in the Altyn-Arashan / Karakol area.'
+            ]
+          },
+          {
+            label: 'Day 6',
+            title: 'Semenov Gorge – Kyrchyn Jailoo – Grigoriev Gorge – Cholpon-Ata',
+            paragraphs: [
+              'Drive along the northern shore of Lake Issyk-Kul through <strong>Semenov Gorge</strong>, <strong>Kyrchyn Jailoo</strong> (nomadic pastureland and World Nomad Games venue), and <strong>Grigoriev Gorge</strong>.',
+              'Visit the <strong>Cholpon-Ata Petroglyphs</strong> and unwind with free time along the Issyk-Kul lakeshore in Cholpon-Ata.',
+              '<strong>Overnight:</strong> Lakeside guesthouse or hotel in Cholpon-Ata.'
+            ]
+          },
+          {
+            label: 'Day 7',
+            title: 'Cholpon-Ata – Balykchy – Kochkor – Kalmak-Ashuu Pass – Son-Kul Lake',
+            paragraphs: [
+              'Travel past Balykchy toward <strong>Kochkor</strong> (with an optional shyrdak felt-rug making demonstration upon request).',
+              'Ascend over <strong>Kalmak-Ashuu Pass</strong> to high-altitude <strong>Son-Kul Lake</strong> (3,016 m).',
+              '<strong>Overnight:</strong> Traditional yurt camp by Son-Kul Lake.'
+            ]
+          },
+          {
+            label: 'Day 8',
+            title: 'Son-Kul Lake – 33 Parrots Pass – Kazhyrty Waterfall – Naryn – Kok-Kiya',
+            paragraphs: [
+              'Descend via the winding <strong>33 Parrots Pass</strong> and stop at <strong>Kazhyrty Waterfall</strong>.',
+              'Pass through Naryn and continue to <strong>Kok-Kiya</strong>.',
+              '<strong>Overnight:</strong> Traditional yurt camp in Kok-Kiya.'
+            ]
+          },
+          {
+            label: 'Day 9',
+            title: 'Kok-Kiya – Kel-Suu Lake – Bash-Kayyndy Gorge & Village',
+            paragraphs: [
+              'Make the excursion to remote glacial <strong>Kel-Suu Lake</strong> (by horseback, vehicle, or on foot, depending on trail conditions and preference; border permit arranged in advance).',
+              'Continue to <strong>Bash-Kayyndy village and gorge</strong> for an overnight stay in a yurt.',
+              '<strong>Overnight:</strong> Yurt camp in Bash-Kayyndy gorge/village.'
+            ]
+          },
+          {
+            label: 'Day 10',
+            title: 'Bash-Kayyndy – Shar Waterfall – Tash-Rabat',
+            paragraphs: [
+              'Head out to <strong>Shar Waterfall</strong> (by horseback or on foot/hike).',
+              'Continue in the evening to the historic <strong>Tash-Rabat</strong> area.',
+              '<strong>Overnight:</strong> Yurt camp or guesthouse near Tash-Rabat.'
+            ]
+          },
+          {
+            label: 'Day 11',
+            title: 'Tash-Rabat – Chatyr-Kul Lake – Naryn',
+            paragraphs: [
+              'Take a horseback excursion toward high-altitude <strong>Chatyr-Kul Lake</strong>.',
+              'Return to <strong>Naryn</strong> in the afternoon/evening for rest and dinner.',
+              '<strong>Overnight:</strong> Hotel or guesthouse in Naryn.'
+            ]
+          },
+          {
+            label: 'Day 12',
+            title: 'Naryn – Kok-Moynok Canyon – Bishkek',
+            paragraphs: [
+              'Drive back toward Bishkek with a stop at <strong>Kok-Moynok Canyon</strong>.',
+              'Arrive in <strong>Bishkek</strong> for drop-off at your hotel or chosen address.'
+            ]
+          }
+        ],
+        highlights: [
+          '<strong>Lakes, Canyons &amp; Waterfalls:</strong> Lake Issyk-Kul, high-altitude Son-Kul Lake (3,016 m), glacial Kel-Suu Lake, Chatyr-Kul Lake, Konorchek Canyon, Ak-Say Canyon, Kok-Moynok Canyon, Barskoon waterfalls, Kazhyrty Waterfall, and Shar Waterfall.',
+          '<strong>Gorges, Passes &amp; Heritage:</strong> Chon-Kemin Valley, Altyn-Arashan Gorge, Semenov and Grigoriev Gorges, Kyrchyn Jailoo, Bash-Kayyndy Gorge, Kalmak-Ashuu Pass, 33 Parrots Pass, 11th-century Burana Tower, Cholpon-Ata Petroglyphs, and Tash-Rabat.'
+        ],
+        activities: [
+          '<strong>Overland &amp; Active Adventures:</strong> Full 12-day overland expedition, a 4x4 UAZ "Bukhanka" transfer to Altyn-Arashan, a 2–3 hour horseback ride in Chon-Kemin, horseback riding plus a 1–2 hour hike to Ala-Kul Lake, excursions to Kel-Suu Lake, Shar Waterfall, and Chatyr-Kul Lake, and canyon/lakeshore walks.',
+          '<strong>Culture &amp; Mountain Stays:</strong> Golden eagle hunting show (berkutchi) in Bokonbaevo, relaxing in natural thermal hot springs at Altyn-Arashan, lakeshore relaxation at Issyk-Kul, and nights in traditional yurt camps and local guesthouses/homestays.',
+          '<strong>Optional / By Choice (Upon Request):</strong> Traditional yurt-making show in Kyzyl-Tuu and shyrdak felt-making show in Kochkor.'
+        ],
+        photos: [
+          'images/B.Opladen_3174.jpg',
+          'images/IMG_1449.jpeg',
+          'images/2561142139956049_n.jpg',
+          'images/00.jpeg',
+          'images/-a2b0-e1ba88b1f9e6.jpeg',
+          'images/613_133008.jpg',
+          'images/88778622975006_y.jpg',
+          'images/aa61-93bdb5f6ba27.jpeg',
+          'images/ages.jfif'
+        ],
+        galleryLabel: '12-Day Grand Kyrgyzstan Expedition',
+        note: 'This 12-day grand itinerary can be customized to your preferred pace, riding/walking options (such as at Kel-Suu and Shar Waterfall), and travel dates. Contact us directly!'
+      }
+    };
+
+    function renderExtraTour(tour) {
+      const factsHtml = tour.facts.map(f => `
+        <div class="tour-detail__fact">
+          <span class="tour-detail__fact-label">${f.label}</span>
+          <strong class="tour-detail__fact-value">${f.value}</strong>
+          ${f.note ? `<p class="tour-detail__fact-note">${f.note}</p>` : ''}
+        </div>
+      `).join('');
+
+      const descHtml = tour.descriptions.map((d, idx) =>
+        `<p class="tour-detail__lead">${idx === 0 ? '<strong>Tour Description</strong> ' : ''}${d}</p>`
+      ).join('');
+
+      const daysHtml = tour.days.map(d => `
+        <article class="tour-detail__time-card">
+          <p class="tour-detail__time-label">${d.label}</p>
+          <h3 class="tour-detail__time-title">${d.title}</h3>
+          ${d.paragraphs.map(p => `<p>${p}</p>`).join('')}
+        </article>
+      `).join('');
+
+      const highlightsHtml = tour.highlights.map(item => `<li>${item}</li>`).join('');
+      const activitiesHtml = tour.activities.map(item => `<li>${item}</li>`).join('');
+
+      return `
+        <div class="tour-detail__hero">
+          <img src="${tour.heroImage}" alt="${tour.heroAlt}">
+          <div class="tour-detail__hero-copy">
+            <span class="tour-detail__eyebrow">${tour.eyebrow}</span>
+            <h1 class="tour-detail__title">${tour.title}</h1>
+          </div>
+        </div>
+
+        <section class="tour-detail__section" aria-labelledby="tour-overview-heading">
+          <div class="tour-detail__section-head">
+            <h2 class="tour-detail__heading" id="tour-overview-heading">Seasonality &amp; Quick Overview</h2>
+          </div>
+          <div class="tour-detail__facts">
+            ${factsHtml}
+          </div>
+          ${descHtml}
+          <div class="tour-detail__route"><p class="tour-detail__route-label">Route</p><p class="tour-detail__route-line">${tour.route}</p></div>
+        </section>
+
+        <section class="tour-detail__section" aria-labelledby="tour-itinerary-heading">
+          <div class="tour-detail__section-head">
+            <h2 class="tour-detail__heading" id="tour-itinerary-heading">Itinerary</h2>
+          </div>
+          <div class="tour-detail__timeline">
+            ${daysHtml}
+          </div>
+        </section>
+
+        <section class="tour-detail__section" aria-labelledby="tour-highlights-heading">
+          <div class="tour-detail__section-head">
+            <h2 class="tour-detail__heading" id="tour-highlights-heading">Activities and Main Highlights</h2>
+          </div>
+          <div class="tour-detail__feature-grid">
+            <article class="tour-detail__feature">
+              <h3>Main Highlights:</h3>
+              <ul>
+                ${highlightsHtml}
+              </ul>
+            </article>
+            <article class="tour-detail__feature">
+              <h3>Activities &amp; Experiences:</h3>
+              <ul>
+                ${activitiesHtml}
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="tour-detail__section" aria-labelledby="tour-gallery-heading">
+          <div class="tour-detail__section-head">
+            <h2 class="tour-detail__heading" id="tour-gallery-heading">Tour Gallery</h2>
+          </div>
+          <div class="tour-detail__gallery-grid" aria-label="Tour Gallery">
+            ${renderGalleryPhotos(tour.photos, tour.galleryLabel, 9)}
+          </div>
+        </section>
+
+        <div class="tour-detail__note">
+          <strong>Note:</strong>
+          <p>${tour.note}</p>
+          <a class="tour-detail__contact" href="https://wa.me/996703355322" target="_blank" rel="noopener">Contact us about this tour <span aria-hidden="true">→</span></a>
+        </div>
+      `;
+    }
+
     function showTour(slug) {
       const card = cards.find(item => item.dataset.tourId === slug);
       if (!card) { showHome(); return; }
@@ -2771,6 +3579,9 @@
       } else if (slug === thirdTourId) {
         rendered.innerHTML = renderThirdTour();
         bindGalleryLightbox(rendered, thirdTourPhotos);
+      } else if (extraTours[slug]) {
+        rendered.innerHTML = renderExtraTour(extraTours[slug]);
+        bindGalleryLightbox(rendered, extraTours[slug].photos);
       } else {
         rendered.innerHTML = renderPlaceholderTour();
       }
