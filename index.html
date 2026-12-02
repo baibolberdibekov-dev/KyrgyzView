@@ -158,7 +158,7 @@
       transition: max-height .4s var(--ease-out);
       border-top: 1px solid rgba(212,168,67,.15);
     }
-    .nav__drawer.open { max-height: 320px; }
+    .nav__drawer.open { max-height: 420px; }
     .nav__drawer a {
       display: block;
       font-family: var(--f-body); font-weight: 500; font-size: 18px;
@@ -668,7 +668,7 @@
     /* ─── HOW IT WORKS ───────────────────────────────────── */
     .how {
       padding: clamp(40px, 5vw, 65px) var(--gutter);
-      background: var(--c-cream);
+      background: var(--c-cream-dark);
       position: relative; overflow: hidden;
     }
     .how::before {
@@ -1475,6 +1475,477 @@
       .tour-detail__note { padding: 23px 21px; }
     }
 
+
+    /* ─── OUR SERVICES ──────────────────────────────────── */
+    .services {
+      scroll-margin-top: var(--nav-h);
+      padding: clamp(46px, 5.5vw, 76px) var(--gutter);
+      background: var(--c-cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .services::before {
+      content: '';
+      position: absolute;
+      width: 560px; height: 560px;
+      top: -220px; right: -180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,168,67,.11) 0%, transparent 68%);
+      pointer-events: none;
+    }
+    .services::after {
+      content: '';
+      position: absolute;
+      width: 480px; height: 480px;
+      bottom: -220px; left: -160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(122,74,42,.07) 0%, transparent 68%);
+      pointer-events: none;
+    }
+    .services__inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .services__grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+    .service-card {
+      position: relative;
+      background: var(--c-white);
+      border: 1px solid rgba(28,20,16,.08);
+      border-radius: var(--r-card);
+      box-shadow: 0 8px 26px rgba(28,20,16,.05);
+      overflow: hidden;
+      transition: transform .35s var(--ease-bounce), box-shadow .35s var(--ease-out), border-color .3s;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 3px;
+      background: linear-gradient(90deg, var(--c-gold), var(--c-gold-light));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s var(--ease-out);
+      z-index: 2;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212,168,67,.48);
+      box-shadow: 0 18px 40px rgba(28,20,16,.1);
+    }
+    .service-card:hover::before,
+    .service-card.is-open::before {
+      transform: scaleX(1);
+    }
+    .service-card.is-open {
+      border-color: rgba(212,168,67,.6);
+      box-shadow: 0 20px 46px rgba(28,20,16,.12);
+    }
+    .service-card__trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 24px 28px;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .service-card__trigger:focus-visible {
+      outline: 2px solid var(--c-gold);
+      outline-offset: -3px;
+      border-radius: var(--r-card);
+    }
+    .service-card__top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .service-card__icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(212,168,67,.2), rgba(212,168,67,.07));
+      border: 1px solid rgba(212,168,67,.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--c-brown);
+      flex-shrink: 0;
+      transition: background .3s, color .3s, transform .35s var(--ease-bounce), border-color .3s;
+    }
+    .service-card__icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .service-card:hover .service-card__icon,
+    .service-card.is-open .service-card__icon {
+      background: var(--c-gold);
+      border-color: var(--c-gold);
+      color: var(--c-earth);
+      transform: scale(1.05) rotate(-3deg);
+    }
+    .service-card__meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .service-card__num {
+      font-family: var(--f-accent);
+      font-size: 34px;
+      line-height: 1;
+      letter-spacing: .04em;
+      color: rgba(212,168,67,.45);
+      transition: color .3s;
+    }
+    .service-card:hover .service-card__num,
+    .service-card.is-open .service-card__num {
+      color: var(--c-gold);
+    }
+    .service-card__toggle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(28,20,16,.12);
+      background: var(--c-cream);
+      color: var(--c-brown);
+      display: grid;
+      place-items: center;
+      transition: background .25s, border-color .25s, color .25s, transform .35s var(--ease-out);
+    }
+    .service-card__toggle svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform .35s var(--ease-out);
+    }
+    .service-card:hover .service-card__toggle {
+      border-color: rgba(212,168,67,.55);
+      background: rgba(212,168,67,.16);
+      color: var(--c-earth);
+    }
+    .service-card.is-open .service-card__toggle {
+      background: var(--c-gold);
+      border-color: var(--c-gold);
+      color: var(--c-earth);
+    }
+    .service-card.is-open .service-card__toggle svg {
+      transform: rotate(180deg);
+    }
+    .service-card__title {
+      font-family: var(--f-display);
+      font-size: clamp(19px, 1.8vw, 23px);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--c-earth);
+      margin-bottom: 12px;
+    }
+    .service-card__chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .service-card__chip {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--c-brown);
+      background: var(--c-cream-dark);
+      border: 1px solid rgba(122,74,42,.13);
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+    }
+    .service-card__panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows .42s var(--ease-out), opacity .3s ease;
+    }
+    .service-card.is-open .service-card__panel {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .service-card__panel-inner {
+      overflow: hidden;
+    }
+    .service-card__desc {
+      margin: 0 28px;
+      padding: 18px 0 26px;
+      border-top: 1px solid rgba(28,20,16,.08);
+      font-size: 14.5px;
+      font-weight: 400;
+      line-height: 1.75;
+      color: rgba(28,20,16,.74);
+    }
+
+    @media (max-width: 900px) {
+      .services__grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+    @media (max-width: 640px) {
+      .services {
+        padding: 36px var(--gutter) 44px;
+      }
+      .service-card__trigger {
+        padding: 20px 18px;
+      }
+      .service-card__icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+      }
+      .service-card__num {
+        font-size: 28px;
+      }
+      .service-card__toggle {
+        width: 30px;
+        height: 30px;
+      }
+      .service-card__title {
+        font-size: 19px;
+      }
+      .service-card__desc {
+        margin: 0 18px;
+        padding: 15px 0 20px;
+        font-size: 14px;
+        line-height: 1.68;
+      }
+    }
+
+
+    /* ─── FREQUENTLY ASKED QUESTIONS ────────────────────── */
+    .faq {
+      scroll-margin-top: var(--nav-h);
+      padding: clamp(46px, 5.5vw, 76px) var(--gutter);
+      background: var(--c-cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .faq::before {
+      content: '';
+      position: absolute;
+      width: 520px; height: 520px;
+      top: -210px; left: -170px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,168,67,.11) 0%, transparent 68%);
+      pointer-events: none;
+    }
+    .faq::after {
+      content: '';
+      position: absolute;
+      width: 460px; height: 460px;
+      bottom: -210px; right: -150px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(122,74,42,.07) 0%, transparent 68%);
+      pointer-events: none;
+    }
+    .faq__inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .faq__columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+    .faq__col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .faq-item {
+      position: relative;
+      background: var(--c-white);
+      border: 1px solid rgba(28,20,16,.08);
+      border-radius: 16px;
+      box-shadow: 0 6px 22px rgba(28,20,16,.045);
+      overflow: hidden;
+      transition: transform .32s var(--ease-bounce), box-shadow .32s var(--ease-out), border-color .28s;
+    }
+    .faq-item::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--c-gold), var(--c-gold-light));
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform .38s var(--ease-out);
+    }
+    .faq-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(212,168,67,.48);
+      box-shadow: 0 14px 32px rgba(28,20,16,.09);
+    }
+    .faq-item.is-open {
+      border-color: rgba(212,168,67,.6);
+      box-shadow: 0 16px 38px rgba(28,20,16,.11);
+    }
+    .faq-item:hover::before,
+    .faq-item.is-open::before {
+      transform: scaleY(1);
+    }
+    .faq-item__trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 20px 22px;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .faq-item__trigger:focus-visible {
+      outline: 2px solid var(--c-gold);
+      outline-offset: -3px;
+      border-radius: 16px;
+    }
+    .faq-item__num {
+      font-family: var(--f-accent);
+      font-size: 26px;
+      line-height: 1;
+      letter-spacing: .04em;
+      color: rgba(212,168,67,.65);
+      flex-shrink: 0;
+      min-width: 26px;
+      transition: color .25s;
+    }
+    .faq-item:hover .faq-item__num,
+    .faq-item.is-open .faq-item__num {
+      color: var(--c-gold);
+    }
+    .faq-item__question {
+      font-family: var(--f-display);
+      font-size: clamp(16px, 1.3vw, 18.5px);
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--c-earth);
+      flex: 1;
+      min-width: 0;
+    }
+    .faq-item__toggle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(28,20,16,.12);
+      background: var(--c-cream);
+      color: var(--c-brown);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background .25s, border-color .25s, color .25s;
+    }
+    .faq-item__toggle svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform .35s var(--ease-out);
+    }
+    .faq-item:hover .faq-item__toggle {
+      border-color: rgba(212,168,67,.55);
+      background: rgba(212,168,67,.16);
+      color: var(--c-earth);
+    }
+    .faq-item.is-open .faq-item__toggle {
+      background: var(--c-gold);
+      border-color: var(--c-gold);
+      color: var(--c-earth);
+    }
+    .faq-item.is-open .faq-item__toggle svg {
+      transform: rotate(180deg);
+    }
+    .faq-item__panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows .4s var(--ease-out), opacity .28s ease;
+    }
+    .faq-item.is-open .faq-item__panel {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .faq-item__panel-inner {
+      overflow: hidden;
+    }
+    .faq-item__answer {
+      margin: 0 22px 0 63px;
+      padding: 14px 0 22px;
+      border-top: 1px solid rgba(28,20,16,.07);
+      font-size: 14.5px;
+      font-weight: 400;
+      line-height: 1.72;
+      color: rgba(28,20,16,.74);
+    }
+
+    @media (max-width: 900px) {
+      .faq__columns {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+    }
+    @media (max-width: 640px) {
+      .faq {
+        padding: 36px var(--gutter) 44px;
+      }
+      .faq-item__trigger {
+        padding: 17px 16px;
+        gap: 12px;
+      }
+      .faq-item__num {
+        font-size: 22px;
+        min-width: 22px;
+      }
+      .faq-item__question {
+        font-size: 16px;
+      }
+      .faq-item__toggle {
+        width: 28px;
+        height: 28px;
+      }
+      .faq-item__answer {
+        margin: 0 16px;
+        padding: 13px 0 18px;
+        font-size: 14px;
+        line-height: 1.66;
+      }
+    }
+
     /* ─── DESKTOP ZOOM / WIDE VIEWPORT ALIGNMENT ─────────── */
     .nav {
       padding: 0 max(var(--gutter), calc((100% - var(--max-w)) / 2));
@@ -1503,8 +1974,10 @@
     </a>
     <div class="nav__links" role="list">
       <a class="nav__link" href="#tours" role="listitem">Tours</a>
+      <a class="nav__link" href="#services" role="listitem">Services</a>
       <a class="nav__link" href="#reviews" role="listitem">Reviews</a>
       <a class="nav__link" href="#contacts" role="listitem">Contact</a>
+      <a class="nav__link" href="#faq" role="listitem">FAQ</a>
     </div>
     <a class="nav__cta" href="https://wa.me/996703355322" target="_blank" rel="noopener">Book Now</a>
     <button class="nav__burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="Toggle menu">
@@ -1513,8 +1986,10 @@
   </nav>
   <div class="nav__drawer" id="drawer" aria-hidden="true">
     <a href="#tours">Tours</a>
+    <a href="#services">Services</a>
     <a href="#reviews">Reviews</a>
     <a href="#contacts">Contact</a>
+    <a href="#faq">FAQ</a>
   </div>
 </header>
 
@@ -1706,6 +2181,165 @@
   </div>
 </div>
 
+
+<!-- ═══ OUR SERVICES ══════════════════════════════════════ -->
+<section class="services" id="services" aria-labelledby="services-heading">
+  <div class="services__inner">
+    <div class="s-head" data-reveal="up">
+      <div class="s-head__kicker">Full-service local support</div>
+      <h2 class="s-head__title" id="services-heading">Our <em>Services</em></h2>
+      <p class="s-head__sub">Everything you need for a safe, authentic, and seamless journey across Kyrgyzstan.</p>
+    </div>
+
+    <div class="services__grid">
+      <article class="service-card" data-reveal="up" data-delay="1">
+        <button class="service-card__trigger" type="button" aria-expanded="false" aria-controls="service-panel-1">
+          <div class="service-card__top">
+            <div class="service-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l6-11 4 7 3-5 5 9H3z"/><circle cx="17.5" cy="6.5" r="2"/></svg></div>
+            <div class="service-card__meta">
+              <span class="service-card__num" aria-hidden="true">01</span>
+              <span class="service-card__toggle" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </div>
+          </div>
+          <h3 class="service-card__title">Tours &amp; Outdoor Adventures</h3>
+          <div class="service-card__chips"><span class="service-card__chip">Private Tours</span><span class="service-card__chip">Multi-Day Treks</span><span class="service-card__chip">Horseback Riding</span></div>
+        </button>
+        <div class="service-card__panel" id="service-panel-1" aria-hidden="true">
+          <div class="service-card__panel-inner">
+            <p class="service-card__desc">Discover the untouched beauty of Kyrgyzstan through our thoughtfully crafted travel experiences. We specialize in customized private tours tailored entirely to your pace, interests, and schedule, ensuring a deeply personal journey across the Tien Shan mountains. For active travelers, our multi-day trekking expeditions lead you over high-altitude passes, through lush alpine valleys, and alongside turquoise glacial lakes with experienced mountain guides. If you wish to travel like a true nomad, join our horseback riding tours across vast jailoos (summer pastures), where ancient trails connect remote mountain villages. Whether you seek gentle cultural exploration or challenging wilderness adventures, our team handles every detail so you can immerse yourself in Kyrgyzstan’s dramatic landscapes.</p>
+          </div>
+        </div>
+      </article>
+      <article class="service-card" data-reveal="up" data-delay="2">
+        <button class="service-card__trigger" type="button" aria-expanded="false" aria-controls="service-panel-2">
+          <div class="service-card__top">
+            <div class="service-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v-3l2-5h11l3 4 2 1v3h-2"/><path d="M5 12h14"/><circle cx="7" cy="16.5" r="2.5"/><circle cx="17" cy="16.5" r="2.5"/><path d="M9.5 16.5h5"/></svg></div>
+            <div class="service-card__meta">
+              <span class="service-card__num" aria-hidden="true">02</span>
+              <span class="service-card__toggle" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </div>
+          </div>
+          <h3 class="service-card__title">4x4 Car Rental &amp; Off-Road Fleet</h3>
+          <div class="service-card__chips"><span class="service-card__chip">Self-Drive 4x4</span><span class="service-card__chip">Driver-Guide</span><span class="service-card__chip">UAZ Off-Road</span></div>
+        </button>
+        <div class="service-card__panel" id="service-panel-2" aria-hidden="true">
+          <div class="service-card__panel-inner">
+            <p class="service-card__desc">Explore Kyrgyzstan’s rugged terrain with complete confidence using our reliable, expedition-ready vehicle fleet. We offer flexible self-drive 4x4 rentals for independent travelers who want the freedom to chart their own course, complete with 24/7 roadside support and route advice. Prefer to sit back and enjoy the scenery? Choose a vehicle with a local Russian/Kyrgyz-speaking driver for budget-friendly comfort, or hire an experienced English-speaking driver-guide who doubles as your cultural interpreter. For extreme mountain routes—such as the steep, rocky trails to Altyn-Arashan hot springs or the remote valleys leading to Kel-Suu Lake—we provide iconic, heavy-duty Russian UAZ off-road vehicles built specifically to conquer deep rivers, mud, and steep alpine tracks.</p>
+          </div>
+        </div>
+      </article>
+      <article class="service-card" data-reveal="up" data-delay="1">
+        <button class="service-card__trigger" type="button" aria-expanded="false" aria-controls="service-panel-3">
+          <div class="service-card__top">
+            <div class="service-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L3 10v9h18v-9l-9-6z"/><path d="M9 19v-6a3 3 0 0 1 6 0v6"/><path d="M3 10h18"/><path d="M10 6.5h4"/></svg></div>
+            <div class="service-card__meta">
+              <span class="service-card__num" aria-hidden="true">03</span>
+              <span class="service-card__toggle" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </div>
+          </div>
+          <h3 class="service-card__title">Cultural Experiences &amp; Nomadic Shows</h3>
+          <div class="service-card__chips"><span class="service-card__chip">Eagle Hunting</span><span class="service-card__chip">Yurt &amp; Shyrdak</span><span class="service-card__chip">Nomadic Games</span></div>
+        </button>
+        <div class="service-card__panel" id="service-panel-3" aria-hidden="true">
+          <div class="service-card__panel-inner">
+            <p class="service-card__desc">Step into the living heritage of the Silk Road with our authentic cultural events and interactive workshops. Witness the ancient art of berkutchi (eagle hunting), where master hunters demonstrate the extraordinary bond between nomad and golden eagle. Participate in a hands-on yurt-building workshop, learning the symbolism and engineering behind the traditional nomadic dwelling, or watch skilled artisans craft intricate felt carpets during a live shyrdak show. We also organize thrilling traditional nomadic games, including fast-paced kok-boru (horseback polo), kyz-kuumai (the traditional chase game), and ordo. Each event is arranged directly with local families and communities, offering genuine hospitality while supporting rural cultural preservation.</p>
+          </div>
+        </div>
+      </article>
+      <article class="service-card" data-reveal="up" data-delay="2">
+        <button class="service-card__trigger" type="button" aria-expanded="false" aria-controls="service-panel-4">
+          <div class="service-card__top">
+            <div class="service-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9 12.2l2 2 4-4.2"/></svg></div>
+            <div class="service-card__meta">
+              <span class="service-card__num" aria-hidden="true">04</span>
+              <span class="service-card__toggle" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </div>
+          </div>
+          <h3 class="service-card__title">Border Zone Permits &amp; Documentation</h3>
+          <div class="service-card__chips"><span class="service-card__chip">Kel-Suu &amp; Chatyr-Kol</span><span class="service-card__chip">Enilchek &amp; Lenin Peak</span><span class="service-card__chip">Hassle-Free</span></div>
+        </button>
+        <div class="service-card__panel" id="service-panel-4" aria-hidden="true">
+          <div class="service-card__panel-inner">
+            <p class="service-card__desc">Many of Kyrgyzstan’s most breathtaking destinations lie near international borders with China, Tajikistan, and Kazakhstan, making an official Border Zone Permit mandatory for foreign travelers. Without this government authorization, military checkpoints will deny entry regardless of your visa status. We handle the entire application process on your behalf, securing permits for iconic regions including Kel-Suu Lake, Chatyr-Kol, and Ak-Sai in Naryn; Enilchek Glacier, Sary-Jaz, Khan Tengri, and Karkyra in Issyk-Kul; Lenin Peak (Achik-Tash) in Osh; eastern Chon-Kemin; and Karavshin Gorge in Batken. Simply send us your passport scan and travel dates in advance, and we will deliver your official permit hassle-free before your journey begins.</p>
+          </div>
+        </div>
+      </article>
+      <article class="service-card" data-reveal="up" data-delay="1">
+        <button class="service-card__trigger" type="button" aria-expanded="false" aria-controls="service-panel-5">
+          <div class="service-card__top">
+            <div class="service-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg></div>
+            <div class="service-card__meta">
+              <span class="service-card__num" aria-hidden="true">05</span>
+              <span class="service-card__toggle" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </div>
+          </div>
+          <h3 class="service-card__title">Accommodation &amp; Travel Logistics</h3>
+          <div class="service-card__chips"><span class="service-card__chip">Yurt Camps</span><span class="service-card__chip">Family Guesthouses</span><span class="service-card__chip">Full Logistics</span></div>
+        </button>
+        <div class="service-card__panel" id="service-panel-5" aria-hidden="true">
+          <div class="service-card__panel-inner">
+            <p class="service-card__desc">Seamless travel in remote mountain regions requires careful planning, and our logistics team takes the stress out of every booking. We arrange a curated mix of authentic yurt camps, cozy family-run guesthouses, boutique eco-lodges, and comfortable city hotels across the entire country. Every property is personally vetted by our team for cleanliness, safety, warm hospitality, and traditional home-cooked meals. Beyond lodging, we coordinate complex multi-region itineraries, meal plans for dietary preferences, and on-the-ground support. Whether you are sleeping under the stars beside Song-Kol Lake or staying in a historic caravan town, we ensure your overnight stays are comfortable, reliable, and deeply memorable.</p>
+          </div>
+        </div>
+      </article>
+      <article class="service-card" data-reveal="up" data-delay="2">
+        <button class="service-card__trigger" type="button" aria-expanded="false" aria-controls="service-panel-6">
+          <div class="service-card__top">
+            <div class="service-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H13a3 3 0 0 0 3-3V12a3 3 0 0 1 3-3"/><path d="M6 15.5V9a3 3 0 0 1 3-3h6.5"/></svg></div>
+            <div class="service-card__meta">
+              <span class="service-card__num" aria-hidden="true">06</span>
+              <span class="service-card__toggle" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </div>
+          </div>
+          <h3 class="service-card__title">Private Transfers Across Kyrgyzstan &amp; Central Asia</h3>
+          <div class="service-card__chips"><span class="service-card__chip">Airport Pick-Up</span><span class="service-card__chip">Bishkek ↔ Almaty</span><span class="service-card__chip">Nationwide</span></div>
+        </button>
+        <div class="service-card__panel" id="service-panel-6" aria-hidden="true">
+          <div class="service-card__panel-inner">
+            <p class="service-card__desc">Start and end your journey smoothly with our punctual, door-to-door private transfer services. We provide reliable airport pick-ups and drop-offs at Manas (Bishkek), Tamchy (Issyk-Kul), and Osh airports, tracking your flight schedule to guarantee a seamless welcome at any hour. For regional overland travelers, we offer direct, comfortable cross-border transfers between Bishkek and Almaty (Kazakhstan), assisting you smoothly through border formalities. Additionally, we operate intercity and regional transfers across the entire republic, connecting Bishkek, Karakol, Naryn, Kochkor, Jalal-Abad, and Osh in modern sedans, spacious minivans, or rugged SUVs—ensuring safe, flexible, and stress-free travel between every destination on your itinerary.</p>
+          </div>
+        </div>
+      </article>
+      <article class="service-card" data-reveal="up" data-delay="1">
+        <button class="service-card__trigger" type="button" aria-expanded="false" aria-controls="service-panel-7">
+          <div class="service-card__top">
+            <div class="service-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="5.5" r="2.5"/><circle cx="18.5" cy="5.5" r="2.5"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/><path d="M7.5 7.5l2.5 2.5M16.5 7.5L14 10M7.5 16.5L10 14M16.5 16.5L14 14"/><rect x="9.5" y="9.5" width="5" height="5" rx="1.2"/></svg></div>
+            <div class="service-card__meta">
+              <span class="service-card__num" aria-hidden="true">07</span>
+              <span class="service-card__toggle" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </div>
+          </div>
+          <h3 class="service-card__title">Drone Photography &amp; Aerial Videography</h3>
+          <div class="service-card__chips"><span class="service-card__chip">Licensed Pilots</span><span class="service-card__chip">4K Aerial Footage</span><span class="service-card__chip">Flight Permits</span></div>
+        </button>
+        <div class="service-card__panel" id="service-panel-7" aria-hidden="true">
+          <div class="service-card__panel-inner">
+            <p class="service-card__desc">Capture the breathtaking scale of Kyrgyzstan’s untamed landscapes from a cinematic bird’s-eye perspective. Our professional drone photography and aerial videography service allows you to bring home stunning, high-resolution visual memories of your adventure without worrying about flying or regulations yourself. Operated by licensed, experienced pilots familiar with mountain wind conditions, our drones capture dramatic footage of you riding horseback across vast alpine meadows, trekking along rugged ridges, or standing beside turquoise glacial lakes. We also provide flight permit assistance and local regulation guidance for travelers bringing their own drones, ensuring safe and legal operation throughout the country. Receive professionally edited 4K videos and crisp aerial photos ready to share or treasure forever.</p>
+          </div>
+        </div>
+      </article>
+      <article class="service-card" data-reveal="up" data-delay="2">
+        <button class="service-card__trigger" type="button" aria-expanded="false" aria-controls="service-panel-8">
+          <div class="service-card__top">
+            <div class="service-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4L2.5 19h19L12 4z"/><path d="M12 4v15"/><path d="M9 19l3-5 3 5"/></svg></div>
+            <div class="service-card__meta">
+              <span class="service-card__num" aria-hidden="true">08</span>
+              <span class="service-card__toggle" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+            </div>
+          </div>
+          <h3 class="service-card__title">Camping &amp; Trekking Gear Rental</h3>
+          <div class="service-card__chips"><span class="service-card__chip">4-Season Tents</span><span class="service-card__chip">Sub-Zero Bags</span><span class="service-card__chip">Bishkek &amp; Karakol</span></div>
+        </button>
+        <div class="service-card__panel" id="service-panel-8" aria-hidden="true">
+          <div class="service-card__panel-inner">
+            <p class="service-card__desc">Travel light without compromising on safety or comfort in the high mountains by renting top-quality outdoor equipment directly from us. Our camping and trekking gear rental inventory includes durable four-season expedition tents, warm sub-zero sleeping bags, insulated sleeping pads, trekking poles, headlamps, and portable cooking sets. Every piece of equipment is thoroughly cleaned, inspected, and tested after each trip to ensure reliable performance in unpredictable alpine weather. Whether you are embarking on a self-guided multi-day hike around Karakol or joining an organized overland expedition, we provide properly fitted gear ready upon your arrival in Bishkek or Karakol—saving you heavy airline baggage fees and complicated logistics.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- ═══ HOW IT WORKS ══════════════════════════════════════ -->
 <section class="how" aria-labelledby="how-h">
   <div class="how__inner">
@@ -1859,6 +2493,145 @@
   </div>
 </section>
 
+
+<!-- ═══ FREQUENTLY ASKED QUESTIONS ════════════════════════ -->
+<section class="faq" id="faq" aria-labelledby="faq-heading">
+  <div class="faq__inner">
+    <div class="s-head" data-reveal="up">
+      <div class="s-head__kicker">Good to know</div>
+      <h2 class="s-head__title" id="faq-heading">Frequently Asked <em>Questions</em></h2>
+      <p class="s-head__sub">Everything you should know before traveling to Kyrgyzstan.</p>
+    </div>
+
+    <div class="faq__columns">
+      <div class="faq__col" data-reveal="up" data-delay="1">
+        <article class="faq-item">
+          <button class="faq-item__trigger" type="button" aria-expanded="false" aria-controls="faq-panel-1">
+            <span class="faq-item__num" aria-hidden="true">01</span>
+            <h3 class="faq-item__question">Do I need a visa to visit Kyrgyzstan?</h3>
+            <span class="faq-item__toggle" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-item__panel" id="faq-panel-1" aria-hidden="true">
+            <div class="faq-item__panel-inner">
+              <p class="faq-item__answer">Citizens of over 60 countries—including the US, UK, EU nations, Canada, Australia, Japan, and South Korea—can enter Kyrgyzstan visa-free for up to 30 or 60 days. Travelers from other countries can easily apply for an e-Visa online. Please check your nationality’s requirements before departure, or contact us for guidance.</p>
+            </div>
+          </div>
+        </article>
+        <article class="faq-item">
+          <button class="faq-item__trigger" type="button" aria-expanded="false" aria-controls="faq-panel-2">
+            <span class="faq-item__num" aria-hidden="true">02</span>
+            <h3 class="faq-item__question">When is the best time to visit Kyrgyzstan?</h3>
+            <span class="faq-item__toggle" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-item__panel" id="faq-panel-2" aria-hidden="true">
+            <div class="faq-item__panel-inner">
+              <p class="faq-item__answer">The ideal time depends on your activities. June to September is best for high-altitude trekking, horseback riding, yurt stays, and visiting alpine lakes like Song-Kol and Kel-Suu. May and October offer pleasant weather for cultural tours and lower-altitude hikes with fewer crowds, while December to March is prime season for skiing and winter adventures in Karakol.</p>
+            </div>
+          </div>
+        </article>
+        <article class="faq-item">
+          <button class="faq-item__trigger" type="button" aria-expanded="false" aria-controls="faq-panel-3">
+            <span class="faq-item__num" aria-hidden="true">03</span>
+            <h3 class="faq-item__question">Is Kyrgyzstan safe for solo travelers and families?</h3>
+            <span class="faq-item__toggle" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-item__panel" id="faq-panel-3" aria-hidden="true">
+            <div class="faq-item__panel-inner">
+              <p class="faq-item__answer">Yes, Kyrgyzstan is widely considered a safe and welcoming destination for solo travelers, couples, and families. Kyrgyz people are famous for their nomadic hospitality. In remote mountain areas, weather and rough terrain are the main considerations, which is why traveling with experienced local drivers and guides is strongly recommended.</p>
+            </div>
+          </div>
+        </article>
+        <article class="faq-item">
+          <button class="faq-item__trigger" type="button" aria-expanded="false" aria-controls="faq-panel-4">
+            <span class="faq-item__num" aria-hidden="true">04</span>
+            <h3 class="faq-item__question">What kind of vehicle do I need to travel around Kyrgyzstan?</h3>
+            <span class="faq-item__toggle" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-item__panel" id="faq-panel-4" aria-hidden="true">
+            <div class="faq-item__panel-inner">
+              <p class="faq-item__answer">While main highways between Bishkek, Issyk-Kul, and Osh are paved, most iconic mountain destinations—such as Kel-Suu, Song-Kol, Enilchek, and Altyn-Arashan—require a reliable 4x4 SUV or heavy-duty off-road vehicle (like a Russian UAZ) due to unpaved roads, steep passes, and river crossings.</p>
+            </div>
+          </div>
+        </article>
+        <article class="faq-item">
+          <button class="faq-item__trigger" type="button" aria-expanded="false" aria-controls="faq-panel-5">
+            <span class="faq-item__num" aria-hidden="true">05</span>
+            <h3 class="faq-item__question">Why do I need a Border Zone Permit, and how long does it take?</h3>
+            <span class="faq-item__toggle" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-item__panel" id="faq-panel-5" aria-hidden="true">
+            <div class="faq-item__panel-inner">
+              <p class="faq-item__answer">Regions close to the borders with China, Tajikistan, and Kazakhstan (such as Kel-Suu, Chatyr-Kol, Enilchek, and Lenin Peak) require an official government permit. Processing typically takes 5 to 10 working days, so we recommend sending us your passport scan at least two weeks before your trip.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="faq__col" data-reveal="up" data-delay="2">
+        <article class="faq-item">
+          <button class="faq-item__trigger" type="button" aria-expanded="false" aria-controls="faq-panel-6">
+            <span class="faq-item__num" aria-hidden="true">06</span>
+            <h3 class="faq-item__question">What are yurt camps and guesthouses like?</h3>
+            <span class="faq-item__toggle" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-item__panel" id="faq-panel-6" aria-hidden="true">
+            <div class="faq-item__panel-inner">
+              <p class="faq-item__answer">Yurt camps offer an authentic nomadic experience with warm felt tents, cozy bedding, and traditional home-cooked meals. Most established camps have shared western-style toilets and hot showers, though remote camps may have more basic facilities. Family-run guesthouses in towns and villages provide private rooms, Wi-Fi, and warm local hospitality.</p>
+            </div>
+          </div>
+        </article>
+        <article class="faq-item">
+          <button class="faq-item__trigger" type="button" aria-expanded="false" aria-controls="faq-panel-7">
+            <span class="faq-item__num" aria-hidden="true">07</span>
+            <h3 class="faq-item__question">Can you accommodate dietary restrictions (vegetarian, vegan, gluten-free)?</h3>
+            <span class="faq-item__toggle" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-item__panel" id="faq-panel-7" aria-hidden="true">
+            <div class="faq-item__panel-inner">
+              <p class="faq-item__answer">Yes. While traditional Kyrgyz cuisine features plenty of meat and dairy, fresh vegetables, fruits, grains, and salads are widely available. Please let us know your dietary preferences in advance so we can inform our cooks, guesthouses, and yurt camps to prepare suitable meals for you.</p>
+            </div>
+          </div>
+        </article>
+        <article class="faq-item">
+          <button class="faq-item__trigger" type="button" aria-expanded="false" aria-controls="faq-panel-8">
+            <span class="faq-item__num" aria-hidden="true">08</span>
+            <h3 class="faq-item__question">Will I have internet and mobile coverage during the trip?</h3>
+            <span class="faq-item__toggle" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-item__panel" id="faq-panel-8" aria-hidden="true">
+            <div class="faq-item__panel-inner">
+              <p class="faq-item__answer">Major cities and towns have fast 4G/LTE coverage and Wi-Fi in hotels and cafes. However, in remote mountain valleys, gorges, and high-altitude yurt camps (like Song-Kol or Kel-Suu), mobile signal and internet are limited or unavailable—giving you a chance to truly disconnect in nature.</p>
+            </div>
+          </div>
+        </article>
+        <article class="faq-item">
+          <button class="faq-item__trigger" type="button" aria-expanded="false" aria-controls="faq-panel-9">
+            <span class="faq-item__num" aria-hidden="true">09</span>
+            <h3 class="faq-item__question">What currency is used in Kyrgyzstan, and can I use credit cards?</h3>
+            <span class="faq-item__toggle" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-item__panel" id="faq-panel-9" aria-hidden="true">
+            <div class="faq-item__panel-inner">
+              <p class="faq-item__answer">The local currency is the Kyrgyz Som (KGS). Credit cards (Visa/Mastercard) are accepted in major hotels, supermarkets, and restaurants in Bishkek and Karakol, but cash is essential for rural areas, guesthouses, yurt camps, local markets, and small shops. ATMs and currency exchange offices are easy to find in cities.</p>
+            </div>
+          </div>
+        </article>
+        <article class="faq-item">
+          <button class="faq-item__trigger" type="button" aria-expanded="false" aria-controls="faq-panel-10">
+            <span class="faq-item__num" aria-hidden="true">10</span>
+            <h3 class="faq-item__question">How do I book a tour or service, and what is your payment policy?</h3>
+            <span class="faq-item__toggle" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+          </button>
+          <div class="faq-item__panel" id="faq-panel-10" aria-hidden="true">
+            <div class="faq-item__panel-inner">
+              <p class="faq-item__answer">You can contact us via our website inquiry form, WhatsApp, or email with your travel dates and preferences. Once we finalize your custom itinerary, a deposit is required to confirm bookings and permits, with the remaining balance payable before or upon arrival in Kyrgyzstan.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <!-- ═══ FOOTER ════════════════════════════════════════════ -->
@@ -1874,8 +2647,10 @@
     <nav class="footer__nav" aria-label="Footer">
       <a href="#hero">Home</a>
       <a href="#tours">Tours</a>
+      <a href="#services">Services</a>
       <a href="#reviews">Reviews</a>
       <a href="#contacts">Contact</a>
+      <a href="#faq">FAQ</a>
     </nav>
     <p class="footer__copy">
       © 2025 KyrgyzView — Tour Guide in Kyrgyzstan <span class="flag">🇰🇬</span><br>
@@ -3429,6 +4204,38 @@
     }
     window.addEventListener('hashchange', syncRoute);
     syncRoute();
+  })();
+
+
+  /* ── SERVICES: expandable cards ────────────────────────── */
+  (function () {
+    const cards = document.querySelectorAll('.service-card');
+    cards.forEach(card => {
+      const trigger = card.querySelector('.service-card__trigger');
+      const panel = card.querySelector('.service-card__panel');
+      if (!trigger || !panel) return;
+      trigger.addEventListener('click', () => {
+        const isOpen = card.classList.toggle('is-open');
+        trigger.setAttribute('aria-expanded', String(isOpen));
+        panel.setAttribute('aria-hidden', String(!isOpen));
+      });
+    });
+  })();
+
+
+  /* ── FAQ: expandable questions ─────────────────────────── */
+  (function () {
+    const items = document.querySelectorAll('.faq-item');
+    items.forEach(item => {
+      const trigger = item.querySelector('.faq-item__trigger');
+      const panel = item.querySelector('.faq-item__panel');
+      if (!trigger || !panel) return;
+      trigger.addEventListener('click', () => {
+        const isOpen = item.classList.toggle('is-open');
+        trigger.setAttribute('aria-expanded', String(isOpen));
+        panel.setAttribute('aria-hidden', String(!isOpen));
+      });
+    });
   })();
 
 </script>
