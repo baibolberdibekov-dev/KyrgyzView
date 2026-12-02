@@ -1250,7 +1250,7 @@
     .tour-card__title {
       font-family: var(--f-display);
       font-size: clamp(16px, 1.35vw, 19px);
-      line-height: 1.28;
+      line-height: 1.44;
       font-weight: 700;
       color: var(--c-white);
       text-shadow: 0 2px 14px rgba(0,0,0,.45);
@@ -1258,6 +1258,16 @@
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
+    }
+    .tour-card__title-highlight {
+      background: var(--c-gold);
+      color: var(--c-earth);
+      text-shadow: none;
+      padding: 1px 6px 2px;
+      margin-right: 1px;
+      border-radius: 5px;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
     }
     .tour-card__link {
       display: inline-flex; gap: 8px; align-items: center;
@@ -1532,7 +1542,7 @@
   <div class="hero__content">
     <div class="hero__badge">
       <span class="hero__badge-dot"></span>
-      <span class="hero__badge-text">Local Guide Operator</span>
+      <span class="hero__badge-text">Your local tour operator</span>
     </div>
     <h1 class="hero__title">Discover <em>Beautiful</em><br>Kyrgyzstan</h1>
     <p class="hero__sub">Mountains. Lakes. Nomadic culture. Unforgettable adventures.<br>Experience Kyrgyzstan with a local guide.</p>
@@ -1569,7 +1579,7 @@
           <span class="tour-card__tag">Day tour</span>
           <span class="tour-card__open" aria-hidden="true">↗</span>
           <div class="tour-card__overlay">
-            <h3 class="tour-card__title">1-Day Ala-Archa, Ata-Beyit &amp; Chunkurchak Gorge Tour: Mountain Nature, Heritage &amp; Canyon Views</h3>
+            <h3 class="tour-card__title"><span class="tour-card__title-highlight">1-Day Ala-Archa, Ata-Beyit &amp; Chunkurchak Gorge Tour</span>: Mountain Nature, Heritage &amp; Canyon Views</h3>
             <span class="tour-card__link">Explore tour <span aria-hidden="true">→</span></span>
           </div>
         </div>
@@ -1581,7 +1591,7 @@
           <span class="tour-card__tag">2 Days / 1 Night</span>
           <span class="tour-card__open" aria-hidden="true">↗</span>
           <div class="tour-card__overlay">
-            <h3 class="tour-card__title">2-Day Burana Tower, Chon-Kemin Valley &amp; Konorchek Canyon Tour: Silk Road Heritage, Horse Riding &amp; Red Canyons</h3>
+            <h3 class="tour-card__title"><span class="tour-card__title-highlight">2-Day Burana Tower, Chon-Kemin Valley &amp; Konorchek Canyon Tour</span>: Silk Road Heritage, Horse Riding &amp; Red Canyons</h3>
             <span class="tour-card__link">Explore tour <span aria-hidden="true">→</span></span>
           </div>
         </div>
@@ -1593,7 +1603,7 @@
           <span class="tour-card__tag">3 Days / 2 Nights</span>
           <span class="tour-card__open" aria-hidden="true">↗</span>
           <div class="tour-card__overlay">
-            <h3 class="tour-card__title">3-Day Authentic Kyrgyzstan Horse Trek: The Nomadic Path to Song-Kul</h3>
+            <h3 class="tour-card__title"><span class="tour-card__title-highlight">3-Day Authentic Kyrgyzstan Horse Trek</span>: The Nomadic Path to Song-Kul</h3>
             <span class="tour-card__link">Explore tour <span aria-hidden="true">→</span></span>
           </div>
         </div>
@@ -1605,7 +1615,7 @@
           <span class="tour-card__tag">4 Days / 3 Nights</span>
           <span class="tour-card__open" aria-hidden="true">↗</span>
           <div class="tour-card__overlay">
-            <h3 class="tour-card__title">4-Day Ala-Kul Lake Alpine Trekking Tour: Glacial Peaks, High Passes &amp; Hot Springs</h3>
+            <h3 class="tour-card__title"><span class="tour-card__title-highlight">4-Day Ala-Kul Lake Alpine Trekking Tour</span>: Glacial Peaks, High Passes &amp; Hot Springs</h3>
             <span class="tour-card__link">Explore tour <span aria-hidden="true">→</span></span>
           </div>
         </div>
@@ -1617,7 +1627,7 @@
           <span class="tour-card__tag">6 Days / 5 Nights</span>
           <span class="tour-card__open" aria-hidden="true">↗</span>
           <div class="tour-card__overlay">
-            <h3 class="tour-card__title">6-Day &ldquo;Nomad&rdquo; Horseback Expedition: High Mountain Passes, Alpine Lakes &amp; Hot Springs</h3>
+            <h3 class="tour-card__title"><span class="tour-card__title-highlight">6-Day &ldquo;Nomad&rdquo; Horseback Expedition</span>: High Mountain Passes, Alpine Lakes &amp; Hot Springs</h3>
             <span class="tour-card__link">Explore tour <span aria-hidden="true">→</span></span>
           </div>
         </div>
@@ -1629,7 +1639,7 @@
           <span class="tour-card__tag">6 Days / 5 Nights</span>
           <span class="tour-card__open" aria-hidden="true">↗</span>
           <div class="tour-card__overlay">
-            <h3 class="tour-card__title">6-Day Winter Overland Expedition: Snowy Canyons, Issyk-Kul &amp; Karakol Winter Wonderland</h3>
+            <h3 class="tour-card__title"><span class="tour-card__title-highlight">6-Day Winter Overland Expedition</span>: Snowy Canyons, Issyk-Kul &amp; Karakol Winter Wonderland</h3>
             <span class="tour-card__link">Explore tour <span aria-hidden="true">→</span></span>
           </div>
         </div>
@@ -1641,7 +1651,7 @@
           <span class="tour-card__tag">8 Days / 7 Nights</span>
           <span class="tour-card__open" aria-hidden="true">↗</span>
           <div class="tour-card__overlay">
-            <h3 class="tour-card__title">8-Day Best of Kyrgyzstan Overland Expedition: Canyons, Alpine Lakes &amp; Nomadic Heritage</h3>
+            <h3 class="tour-card__title"><span class="tour-card__title-highlight">8-Day Best of Kyrgyzstan Overland Expedition</span>: Canyons, Alpine Lakes &amp; Nomadic Heritage</h3>
             <span class="tour-card__link">Explore tour <span aria-hidden="true">→</span></span>
           </div>
         </div>
@@ -1653,7 +1663,7 @@
           <span class="tour-card__tag">11 Days / 10 Nights</span>
           <span class="tour-card__open" aria-hidden="true">↗</span>
           <div class="tour-card__overlay">
-            <h3 class="tour-card__title">11-Day Seven Lakes of Kyrgyzstan Expedition: Issyk-Kul, Ala-Kul, Kol-Tor, Kol-Ukok, Song-Kul, Kel-Suu &amp; Chatyr-Kul</h3>
+            <h3 class="tour-card__title"><span class="tour-card__title-highlight">11-Day Seven Lakes of Kyrgyzstan Expedition</span>: Issyk-Kul, Ala-Kul, Kol-Tor, Kol-Ukok, Song-Kul, Kel-Suu &amp; Chatyr-Kul</h3>
             <span class="tour-card__link">Explore tour <span aria-hidden="true">→</span></span>
           </div>
         </div>
@@ -1665,7 +1675,7 @@
           <span class="tour-card__tag">12 Days / 11 Nights</span>
           <span class="tour-card__open" aria-hidden="true">↗</span>
           <div class="tour-card__overlay">
-            <h3 class="tour-card__title">12-Day Grand Kyrgyzstan Expedition: Canyons, Alpine Lakes, High Passes &amp; Nomadic Culture</h3>
+            <h3 class="tour-card__title"><span class="tour-card__title-highlight">12-Day Grand Kyrgyzstan Expedition</span>: Canyons, Alpine Lakes, High Passes &amp; Nomadic Culture</h3>
             <span class="tour-card__link">Explore tour <span aria-hidden="true">→</span></span>
           </div>
         </div>
