@@ -18,7 +18,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&family=Amatic+SC:wght@700&display=swap" rel="stylesheet"/>
   <script>
     /* thumbnails (images/thumbs/NAME.webp) -> fall back to the original file if a thumb is missing */
     function imgFb(i){var s=i.dataset.full;if(!i.dataset.f&&s){i.dataset.f='1';i.src=s;}else if(i.dataset.f==='1'&&/\.JPEG$/.test(i.src)){i.dataset.f='2';i.src=i.src.replace(/\.JPEG$/,'.jpeg');}}
@@ -101,13 +101,17 @@
     .nav__logo:hover { opacity: .8; }
     .nav__logo img { width: 46px; height: 46px; object-fit: contain; }
     .nav__logo-name {
-      font-family: var(--f-accent);
-      font-size: 22px;
+      font-family: 'Amatic SC', cursive;
+      font-weight: 700;
+      font-size: 36px;
+      line-height: 1;
       color: var(--c-gold);
-      letter-spacing: .08em;
+      letter-spacing: .06em;
+      white-space: nowrap;
     }
     .nav__links {
       display: flex; align-items: center; gap: 4px;
+      margin-left: auto; margin-right: 28px;
     }
     .nav__link {
       font-family: var(--f-body); font-weight: 500; font-size: 13px;
@@ -1089,6 +1093,8 @@
     }
     @media (max-width: 640px) {
       :root { --nav-h: 60px; --gutter: 16px; }
+      .nav__logo-name { font-size: 28px; }
+      .nav__logo img { width: 38px; height: 38px; }
 
       /* hero */
       .hero {
@@ -1972,6 +1978,7 @@
   <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
     <a class="nav__logo" href="#hero" aria-label="KyrgyzView home">
       <img src="images/logo.png" alt="KyrgyzView" width="46" height="46"/>
+      <span class="nav__logo-name">Kyrgyz View</span>
     </a>
     <div class="nav__links" role="list">
       <a class="nav__link" href="#tours" role="listitem">Tours</a>
